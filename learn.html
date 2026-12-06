@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Личный кабинет — Сайты с помощью ИИ (@ai_anastasiy)</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/fonts.css" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: #f7f7f8;
+      color: #17191c;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif-ed { font-family: "Newsreader", Georgia, serif; font-weight: 400; }
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #f1f2f5;
+      border: 1px solid #e7e8ea;
+    }
+    .video-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .chk-item input:checked + span {
+      text-decoration: line-through;
+      color: #a3a6af;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== ЭКРАН ВХОДА В КАБИНЕТ ==================== -->
+  <div id="loginGate" class="fixed inset-0 z-50 flex items-center justify-center bg-[#f7f7f8] p-4">
+    <div class="w-full max-w-[440px] bg-white rounded-3xl border border-[#e7e8ea] p-6 sm:p-8 shadow-xl">
+      <a href="course.html" class="inline-flex items-center gap-2 text-[13px] text-[#777b86] hover:text-[#17191c] mb-5">
+        ← Вернуться на страницу курса
+      </a>
+
+      <h1 class="serif-ed text-[30px] text-[#17191c] leading-tight">Личный кабинет</h1>
+      <p class="text-[14px] text-[#777b86] mt-1.5">
+        Введите почту и персональный код доступа. Система сама откроет ваш кабинет — набор «Шаблон + промпты» или полный мини-курс.
+      </p>
+
+      <div id="loginError" class="hidden mt-4 p-3 rounded-xl bg-[#fbe1d1] text-[#5d2a1a] text-[13px]"></div>
+
+      <form id="studentLoginForm" class="mt-5 space-y-3.5" novalidate>
+        <div>
+          <label for="stEmail" class="block text-[12px] text-[#777b86] mb-1">Ваша электронная почта</label>
+          <input id="stEmail" type="email" required placeholder="name@yandex.ru" class="w-full h-11 px-4 rounded-xl bg-[#fafafb] border border-[#e7e8ea] text-[14px] focus:outline-none focus:border-[#17191c]" />
+        </div>
+        <div>
+          <label for="stCode" class="block text-[12px] text-[#777b86] mb-1">Код доступа</label>
+          <input id="stCode" type="text" required placeholder="AI-XXXX-XXXX" class="w-full h-11 px-4 rounded-xl bg-[#fafafb] border border-[#e7e8ea] text-[14px] uppercase tracking-wider focus:outline-none focus:border-[#17191c]" />
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="w-full h-12 rounded-full bg-[#17191c] text-white text-[14px] font-medium hover:opacity-90 transition cursor-pointer">
+          Войти в кабинет
+        </button>
+      </form>
+
+      <div class="mt-5 pt-4 border-t border-[#e7e8ea] space-y-2.5 text-center">
+        <button type="button" id="openDemoBtn" class="w-full h-10 rounded-full border border-[#e7e8ea] text-[13px] text-[#17191c] hover:border-[#17191c] transition cursor-pointer">
+          Посмотреть, как устроен кабинет (обзор)
+        </button>
+        <p class="text-[12px] text-[#a3a6af]">
+          Нет кода? <a href="course.html#tariffs" class="underline text-[#777b86] hover:text-[#17191c]">Выбрать тариф</a> · <a href="index.html" class="underline text-[#777b86] hover:text-[#17191c]">ai-anastasiy.ru</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ШАПКА КАБИНЕТА ==================== -->
+  <header class="sticky top-0 z-30 h-16 bg-white/90 backdrop-blur-md border-b border-[#e7e8ea]">
+    <div class="max-w-[1200px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="course.html" class="w-8 h-8 rounded-full bg-[#17191c] text-white inline-flex items-center justify-center text-[11px] font-medium shrink-0">ИИ</a>
+        <div class="min-w-0">
+          <div id="portalHeaderTitle" class="text-[14px] font-medium text-[#17191c] truncate">Сайты с помощью ИИ · Кабинет</div>
+          <div id="studentBadge" class="text-[11px] text-[#777b86] truncate">Вход не выполнен</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a id="headerDownloadBtn" href="course.html#tariffs" class="hidden sm:inline-flex h-9 px-4 rounded-full bg-[#fbe1d1] text-[#5d2a1a] text-[12px] font-medium items-center hover:opacity-90 transition">
+          ↓ Скачать шаблон (ZIP)
+        </a>
+        <a href="index.html" class="hidden md:inline-flex h-9 px-3.5 rounded-full bg-[#f7f7f8] text-[#17191c] text-[12px] items-center hover:bg-[#e7e8ea] transition">
+          ai-anastasiy.ru ↗
+        </a>
+        <button type="button" id="logoutBtn" class="h-9 px-3.5 rounded-full border border-[#e7e8ea] text-[12px] text-[#777b86] hover:text-[#17191c] hover:border-[#17191c] transition cursor-pointer">
+          Выйти
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. ОТДЕЛЬНЫЙ КАБИНЕТ: ТАРИФ «ШАБЛОН + ПРОМПТЫ» (690 ₽, БЕЗ ЗАМКОВ) ==================== -->
+  <main id="templatePortalView" class="hidden flex-1 max-w-[1080px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <!-- Приветственный баннер набора -->
+    <section class="bg-white rounded-3xl border border-[#e7e8ea] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="space-y-2.5 max-w-[600px]">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d3e3fc] text-[#17191c] text-[11px] font-medium">
+          Тариф «Шаблон + промпты» · Доступ навсегда
+        </span>
+        <h1 class="serif-ed text-[30px] sm:text-[38px] text-[#17191c] leading-[1.1]">
+          Ваш готовый набор для запуска сайта
+        </h1>
+        <p class="text-[14px] sm:text-[15px] text-[#777b86] leading-relaxed">
+          Здесь собрано всё, что входит в ваш тариф — без лишнего и закрытых уроков. Скачайте чистый архив шаблона, откройте PDF-шпаргалку и копируйте нужные промпты в 1 клик.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 min-w-[240px]">
+        <a id="tplZipDownloadBtn" href="course.html#tariffs" class="h-12 px-6 rounded-full bg-[#17191c] text-white text-[14px] font-medium inline-flex items-center justify-center gap-2 hover:opacity-90 transition">
+          ↓ Скачать архив шаблона (ZIP)
+        </a>
+        <a id="tplQuickPdfBtn" href="course.html#tariffs" class="h-11 px-5 rounded-full bg-[#fbe1d1] text-[#5d2a1a] text-[13px] font-medium inline-flex items-center justify-center gap-2 hover:opacity-90 transition">
+          📄 PDF-шпаргалка: Быстрый старт
+        </a>
+      </div>
+    </section>
+
+    <!-- Состав архива + 3 шага запуска -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 bg-white rounded-3xl border border-[#e7e8ea] p-6 space-y-4">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-[#a3a6af]">Что внутри архива course-template-v1.zip</span>
+          <h2 class="serif-ed text-[24px] text-[#17191c] mt-0.5">Готовая система файлов (РФ · 152-ФЗ)</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px]">
+          <div class="p-3.5 rounded-2xl bg-[#fafafb] border border-[#e7e8ea]">
+            <div class="font-medium text-[#17191c]">index.html</div>
+            <p class="text-[#777b86] mt-1">Главный лендинг с калькулятором цены и формой согласия 152-ФЗ.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#fafafb] border border-[#e7e8ea]">
+            <div class="font-medium text-[#17191c]">tz.html и crm.html</div>
+            <p class="text-[#777b86] mt-1">Форма брифа для клиента и ваша личная Канбан-CRM с экспортом в Excel.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#fafafb] border border-[#e7e8ea]">
+            <div class="font-medium text-[#17191c]">privacy / consent / offer</div>
+            <p class="text-[#777b86] mt-1">3 готовых юридических документа с заглушками под ваши реквизиты.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#fafafb] border border-[#e7e8ea]">
+            <div class="font-medium text-[#17191c]">assets/ и yandex-cloud/</div>
+            <p class="text-[#777b86] mt-1">Локальные шрифты, собранные стили без зарубежных CDN и сервер Python.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-white rounded-3xl border border-[#e7e8ea] p-6 space-y-4">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-[#a3a6af]">Интерактивный чек-лист</span>
+          <h2 class="serif-ed text-[24px] text-[#17191c] mt-0.5">Старт за 3 шага</h2>
+        </div>
+        <div id="tplChecklistBox" class="space-y-2.5 text-[13px] text-[#17191c]"></div>
+      </div>
+    </section>
+
+    <!-- Интерактивная библиотека промптов -->
+    <section class="bg-white rounded-3xl border border-[#e7e8ea] p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-[#a3a6af]">База промптов · Копирование в 1 клик</span>
+          <h2 class="serif-ed text-[28px] text-[#17191c] mt-0.5">Библиотека рабочих промптов</h2>
+        </div>
+        <div id="promptFilterBar" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div id="promptCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Мягкая карточка апгрейда (без навязчивых замков) -->
+    <section class="rounded-3xl bg-[#fbe1d1] text-[#5d2a1a] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1 max-w-[640px]">
+        <div class="font-medium text-[16px]">Хотите пройти всё за руку с видеоуроками и закрытым Telegram-каналом?</div>
+        <p class="text-[13px] opacity-85">
+          В любой момент можно перейти на полный мини-курс (7 видеоуроков + 7 PDF-конспектов + разбор VPN и оплат + закрытый Telegram-канал с обновлениями) всего за доплату разницы — <strong>800 ₽</strong>.
+        </p>
+      </div>
+      <a href="https://t.me/ai_anastasiy" target="_blank" rel="noopener noreferrer" class="h-11 px-5 rounded-full bg-[#5d2a1a] text-white text-[13px] font-medium inline-flex items-center justify-center shrink-0 hover:opacity-90 transition">
+        Доплатить и открыть курс →
+      </a>
+    </section>
+  </main>
+
+  <!-- ==================== 2. ПОЛНЫЙ УЧЕБНЫЙ ПОРТАЛ (1 490 ₽) + ОБЗОРНЫЙ ДЕМО-РЕЖИМ ==================== -->
+  <main id="coursePortalView" class="hidden flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- БОКОВОЕ МЕНЮ УРОКОВ И МАТЕРИАЛОВ -->
+    <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-24">
+      <!-- Карточка прогресса и списка уроков -->
+      <div class="bg-white rounded-3xl border border-[#e7e8ea] p-5 space-y-4">
+        <div id="progressWrap">
+          <div class="flex items-center justify-between text-[12px] mb-2">
+            <span class="text-[#777b86] font-medium">Прогресс обучения</span>
+            <span id="progressText" class="text-[#17191c] font-medium">0 из 7</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[#f7f7f8] overflow-hidden">
+            <div id="progressBar" class="h-full bg-[#17191c] transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <nav id="lessonNav" class="space-y-1.5" aria-label="Список уроков"></nav>
+      </div>
+
+      <!-- Карточка закрытого Telegram-канала (видна в полном тарифе и как превью в демо) -->
+      <div id="tgChannelCard" class="rounded-3xl bg-[#d3e3fc] text-[#17191c] p-5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-medium uppercase tracking-wider opacity-75">Сообщество и обновления</span>
+          <span class="px-2 py-0.5 rounded-full bg-white/80 text-[10px] font-medium">Закрытый канал</span>
+        </div>
+        <div class="font-medium text-[15px]">Закрытый Telegram-канал курса</div>
+        <p id="tgChannelDesc" class="text-[12px] text-[#17191c]/80 leading-relaxed">
+          Новые промпты, обновления шаблонов под законы РФ, разборы фишек и ответы на вопросы учеников.
+        </p>
+        <a id="tgChannelBtn" href="https://t.me/ai_anastasiy" target="_blank" rel="noopener noreferrer" class="w-full h-10 rounded-full bg-[#17191c] text-white text-[13px] font-medium inline-flex items-center justify-center hover:opacity-90 transition">
+          Перейти в закрытый канал →
+        </a>
+      </div>
+
+      <!-- Материалы для скачивания -->
+      <div class="bg-white rounded-3xl border border-[#e7e8ea] p-5 space-y-2.5">
+        <div class="text-[11px] uppercase tracking-wider text-[#a3a6af]">Файлы и материалы</div>
+        <a id="downloadTemplateMobile" href="course.html#tariffs" class="w-full h-10 rounded-full bg-[#fbe1d1] text-[#5d2a1a] text-[13px] font-medium inline-flex items-center justify-center hover:opacity-90 transition">
+          ↓ Скачать шаблон (ZIP)
+        </a>
+        <a id="sidebarQuickPdfBtn" href="course.html#tariffs" class="hidden w-full h-10 rounded-full bg-[#fafafb] border border-[#e7e8ea] hover:border-[#17191c] text-[#17191c] text-[12px] font-medium items-center justify-center transition">
+          📄 PDF: Быстрый старт и промпты
+        </a>
+        <p id="templateNote" class="text-[11px] text-[#a3a6af] text-center">
+          Архив шаблона и PDF-конспекты открываются сразу после оплаты тарифа.
+        </p>
+      </div>
+    </aside>
+
+    <!-- СОДЕРЖИМОЕ ТЕКУЩЕГО УРОКА -->
+    <section class="lg:col-span-8 bg-white rounded-3xl border border-[#e7e8ea] p-5 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#e7e8ea]">
+        <span id="lessonMeta" class="text-[12px] uppercase tracking-wider text-[#a3a6af]">УРОК 00 · 8 МИНУТ</span>
+        <span id="lessonDoneTag" class="hidden px-2.5 py-1 rounded-full bg-[#d3e3fc] text-[#17191c] text-[11px] font-medium">Пройден ✓</span>
+      </div>
+
+      <h2 id="lessonTitle" class="serif-ed text-[28px] sm:text-[36px] text-[#17191c] leading-tight"></h2>
+
+      <!-- Блок: Результат урока -->
+      <div id="lessonResultBox" class="hidden rounded-2xl bg-[#d3e3fc]/60 px-4 py-3.5 text-[13px] sm:text-[14px] text-[#17191c]">
+        <span class="text-[11px] font-medium uppercase tracking-wider block opacity-70 mb-0.5">Результат урока</span>
+        <span id="lessonResultText"></span>
+      </div>
+
+      <!-- ВИДЕОПЛЕЕР -->
+      <div class="video-box" id="lessonVideoBox"></div>
+
+      <!-- ПАНЕЛЬ МАТЕРИАЛОВ К УРОКУ (PDF + ZIP + ТГ) -->
+      <div id="lessonResourcesBar" class="hidden flex-wrap items-center gap-2.5">
+        <a id="lessonPdfBtn" href="#" class="h-10 px-4 rounded-full bg-[#17191c] text-white text-[13px] font-medium inline-flex items-center gap-2 hover:opacity-90 transition">
+          📄 Скачать PDF-конспект к уроку
+        </a>
+        <a id="lessonZipInlineBtn" href="#" class="h-10 px-4 rounded-full bg-[#fbe1d1] text-[#5d2a1a] text-[13px] font-medium inline-flex items-center gap-2 hover:opacity-90 transition">
+          📦 Архив шаблона (ZIP)
+        </a>
+        <a id="lessonTgInlineBtn" href="https://t.me/ai_anastasiy" target="_blank" rel="noopener noreferrer" class="h-10 px-4 rounded-full bg-[#f7f7f8] hover:bg-[#e7e8ea] text-[#17191c] text-[13px] inline-flex items-center gap-1.5 transition">
+          💬 Задать вопрос в канале
+        </a>
+      </div>
+
+      <!-- КОНСПЕКТ И ИНТЕРАКТИВНЫЙ ЧЕК-ЛИСТ -->
+      <div id="lessonBody" class="space-y-4 text-[15px] leading-[1.68] text-[#777b86]"></div>
+
+      <!-- ГОТОВЫЙ ПРОМПТ К УРОКУ -->
+      <div id="lessonPromptWrap" class="hidden rounded-2xl bg-[#fafafb] border border-[#e7e8ea] p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[12px] font-medium uppercase tracking-wider text-[#17191c]">Готовый промпт к уроку</span>
+          <button type="button" id="copyPromptBtn" class="h-8 px-3.5 rounded-full bg-[#17191c] text-white text-[12px] hover:opacity-90 transition cursor-pointer">
+            Скопировать
+          </button>
+        </div>
+        <pre id="lessonPromptText" class="text-[13px] leading-relaxed text-[#777b86] whitespace-pre-wrap font-sans m-0"></pre>
+      </div>
+
+      <!-- ПРАКТИЧЕСКОЕ МИНИ-ЗАДАНИЕ -->
+      <div id="lessonHomeworkWrap" class="hidden rounded-2xl bg-[#fbe1d1]/50 border border-[#fbe1d1] p-5 space-y-1.5">
+        <div class="text-[11px] font-medium uppercase tracking-wider text-[#5d2a1a]">Практическое задание (5–10 минут)</div>
+        <p id="lessonHomeworkText" class="text-[14px] text-[#17191c] leading-relaxed m-0"></p>
+      </div>
+
+      <!-- ДЕЙСТВИЯ ВНИЗУ УРОКА -->
+      <div id="lessonFooterActions" class="pt-5 border-t border-[#e7e8ea] flex flex-wrap items-center justify-between gap-3">
+        <button type="button" id="toggleDoneBtn" class="h-11 px-5 rounded-full border border-[#e7e8ea] text-[14px] text-[#17191c] hover:border-[#17191c] transition cursor-pointer">
+          Отметить пройденным ✓
+        </button>
+        <button type="button" id="nextLessonBtn" class="h-11 px-6 rounded-full bg-[#17191c] text-white text-[14px] font-medium hover:opacity-90 transition cursor-pointer">
+          Следующий урок →
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // ==================== БИБЛИОТЕКА ПРОМПТОВ ДЛЯ КАБИНЕТА «ШАБЛОН + ПРОМПТЫ» (690 ₽) ====================
+      const TEMPLATE_CHECKLIST = [
+        'Скачайте архив course-template-v1.zip и распакуйте папку на компьютере',
+        'Замените заглушки [ВАШЕ ФИО], [ВАШ ИНН], @vash_telegram и российскую почту',
+        'Откройте index.html в браузере и проверьте форму согласия 152-ФЗ на телефоне'
+      ];
+
+      const PROMPT_LIBRARY = [
+        {
+          id: 'p1',
+          category: 'Запуск',
+          title: 'Адаптация шаблона под вашу нишу (без поломки формы)',
+          text: 'У меня есть готовый файл index.html с подключением config.js и формой 152-ФЗ. Переделай тексты, услуги, цены и калькулятор под нишу: [ваша ниша]. НЕ удаляй config.js, отправку action: "create_lead", пустой чекбокс #privacyConsent и ссылки на privacy.html, consent.html, offer.html. Не подключай внешние Google Fonts и CDN.'
+        },
+        {
+          id: 'p2',
+          category: 'Дизайн',
+          title: 'Дорогой журнальный дизайн без шаблонных карточек',
+          text: 'Сделай редизайн страницы в светлой журнальной эстетике: белый фон #ffffff, светлые панели #f7f7f8, один мягкий пастельный акцент и тёмный текст #17191c. Убери одинаковые сетки 3 в ряд, добавь крупную типографику и 1 яркий интерактив. Все шрифты и стили оставь локальными.'
+        },
+        {
+          id: 'p3',
+          category: 'Дизайн',
+          title: 'Интерактивный Таплинк / карточка эксперта со стикерами',
+          text: 'Собери одностраничную визитку для эксперта [профессия / имя] на чистом HTML + CSS + JS (без внешних CDN). Сделай формат интерактивного рабочего стола: объёмный бейдж по центру, перетаскиваемые стикеры, аккуратные всплывающие мини-окна (Прайс, Работы, Запись) и мягкую светлую палитру.'
+        },
+        {
+          id: 'p4',
+          category: 'Дизайн',
+          title: 'Журнальное свадебное приглашение на сайт',
+          text: 'Собери веб-приглашение на свадьбу [имена, дата, город] на чистом HTML + CSS + JS без внешних шрифтов. Стиль журнальной обложки: раскрывающийся экран входа, перелистываемая стопка фотокарточек, палитра дресс-кода, переключатель День/Вечер и открытка для подтверждения присутствия гостя.'
+        },
+        {
+          id: 'p5',
+          category: 'Законы РФ',
+          title: 'Юридический аудит сайта по 152-ФЗ и 168-ФЗ',
+          text: 'Проведи проверку моих файлов index.html, tz.html и crm.html для работы в РФ: найди любые внешние ссылки на Google Fonts или зарубежные CDN, проверь англицизмы в видимых кнопках (168-ФЗ), убедись, что галочка согласия 152-ФЗ не стоит по умолчанию и ведут ссылки на privacy.html, consent.html и offer.html.'
+        },
+        {
+          id: 'p6',
+          category: 'Клиенты',
+          title: 'Превратить переписку с клиентом в чёткое ТЗ',
+          text: 'Вот сообщения от клиента: [вставьте переписку]. Структурируй их в чёткое ТЗ: 1) цель сайта и главное действие, 2) список экранов, 3) тексты заголовков без воды, 4) уточняющие вопросы клиенту (не больше 5 штук), чтобы согласовать проект до старта работы.'
+        }
+      ];
+
+      // ==================== 1 ОЗНАКОМИТЕЛЬНЫЙ ОБЗОРНЫЙ УРОК ДЛЯ ДЕМО-РЕЖИМА ====================
+      const DEMO_OVERVIEW = {
+        id: 'demo-overview',
+        num: 'ОБЗОР',
+        duration: '3 мин',
+        title: 'Как устроен ваш личный кабинет и программа обучения',
+        result: 'За 3 минуты увидите структуру каждого урока, формат PDF-конспектов, интерактивных чек-листов и разницу между двумя тарифами.',
+        videoEmbedUrl: '',
+        summary: [
+          'Этот ознакомительный экран показывает, как выглядят уроки внутри полного мини-курса (1 490 ₽). Каждый из 7 модулей состоит из короткого видео с экрана (8–15 минут), готового PDF-конспекта для скачивания, интерактивного чек-листа, промптов и маленького практического задания.',
+          'Если вам нужен только чистый готовый шаблон сайта + CRM + сборник промптов без видеоуроков (тариф за 690 ₽), система откроет отдельный чистый кабинет набора — без единого закрытого урока и замка.'
+        ],
+        checklist: [
+          'В тарифе 690 ₽ — отдельный кабинет: скачивание ZIP с сайта, PDF-шпаргалка старта и библиотека промптов',
+          'В тарифе 1 490 ₽ — 7 видеоуроков, 7 PDF-гайдов к каждому видео, ZIP-шаблон, закрытый Telegram-канал и доступ навсегда'
+        ],
+        prompt: '',
+        homework: 'Выберите удобный тариф на странице курса — после оплаты вам откроется полный доступ по вашей почте и персональному коду.'
+      };
+
+      // ==================== 7 ПОЛНЫХ УРОКОВ МИНИ-КУРСА (1 490 ₽) ====================
+      // ЗАМЕНИТЕ videoEmbedUrl НА ССЫЛКИ ВАШИХ ЗАКРЫТЫХ ВИДЕО (VK Видео / Rutube / Kinescope)
+      const LESSONS = [
+        {
+          id: 0,
+          num: '00',
+          duration: '8 мин',
+          pdfFile: 'lesson-00-vpn-ai.pdf',
+          title: 'Подготовка: какой VPN выбрать и как оплачивать нейросети из РФ',
+          result: 'Настроите стабильный доступ к ИИ на Mac/Windows и поймёте, как стартовать на бесплатных лимитах без переплат.',
+          videoEmbedUrl: '',
+          summary: [
+            'С этого урока начинается спокойная работа без нервов: разбираем устойчивые варианты VPN для Mac и Windows и проверенные способы оплаты зарубежных подписок на нейросети из России.',
+            'Также показываем, на каких бесплатных лимитах можно собрать и протестировать свой первый сайт, прежде чем оплачивать подписки.'
+          ],
+          checklist: [
+            'Установите и проверьте стабильный системный VPN на компьютере',
+            'Зарегистрируйтесь в выбранных ИИ-сервисах и проверьте вход',
+            'Сохраните удобный способ оплаты подписки на момент первых заказов'
+          ],
+          prompt: 'Помоги мне проверить рабочую среду: я использую [Mac / Windows] и хочу собирать сайты на чистом HTML + CSS + JS без лишних сборок. Составь короткий чек-лист, как организовать папки проектов на компьютере.',
+          homework: 'Включите VPN, зайдите в ИИ-сервис и отправьте тестовый запрос. Скачайте PDF-конспект к этому уроку, чтобы способы оплаты всегда были под рукой.'
+        },
+        {
+          id: 1,
+          num: '01',
+          duration: '10 мин',
+          pdfFile: 'lesson-01-first-site.pdf',
+          title: 'Ваш первый красивый сайт из шаблона за 30 минут',
+          result: 'Получите готовый рабочий сайт под вашу нишу с сохранённым калькулятором, формой 152-ФЗ и локальными шрифтами.',
+          videoEmbedUrl: '',
+          summary: [
+            'Распаковываем архив шаблона, заменяем заглушки на свои данные и за 15 минут адаптируем сайт под любую выбранную нишу (студия, эксперт, магазин, локальный сервис).',
+            'Главная задача урока — увидеть свой первый готовый сайт на экране компьютера, не сломав подключение к Yandex Cloud и юридический блок.'
+          ],
+          checklist: [
+            'Скачайте и распакуйте архив course-template-v1.zip',
+            'Замените заглушки [ВАШЕ ФИО], [ВАШ ИНН], @vash_telegram и почту',
+            'Откройте index.html в браузере и проверьте мобильную версию'
+          ],
+          prompt: 'У меня есть готовый файл index.html с подключением config.js и формой 152-ФЗ. Переделай тексты, услуги, цены и калькулятор под мою нишу: [ваша ниша]. НЕ удаляй config.js, отправку action: "create_lead", чекбокс #privacyConsent и ссылки на privacy.html, consent.html, offer.html. Не подключай внешние Google Fonts.',
+          homework: 'Адаптируйте index.html под вашу нишу и сделайте скриншот первого экрана — при желании поделитесь им в закрытом Telegram-канале курса.'
+        },
+        {
+          id: 2,
+          num: '02',
+          duration: '10 мин',
+          pdfFile: 'lesson-02-design.pdf',
+          title: 'Как делать «дорогой» дизайн, а не банальный ИИ-шаблон',
+          result: 'Научитесь ставить ИИ точные визуальные задания и подключать локальные шрифты/стили без зарубежных CDN.',
+          videoEmbedUrl: '',
+          summary: [
+            'Разбираем 5 признаков скучного ИИ-шаблона и формулу дорогого журнального дизайна: чистая палитра, контрастная типографика и 1 яркий интерактив на страницу.',
+            'Отдельно проверяем папку assets/ (локальные шрифты .woff2 и собранный CSS), чтобы сайт быстро открывался в РФ и не отправлял IP посетителей на зарубежные серверы.'
+          ],
+          checklist: [
+            'Проверьте <head> во всех HTML-файлах: нет внешних ссылок на зарубежные CDN',
+            'Убедитесь, что подключены локальные assets/fonts.css и assets/styles.css',
+            'Добавьте 1 запоминающийся интерактив вместо однотипных карточек'
+          ],
+          prompt: 'Сделай редизайн этой страницы в светлой журнальной эстетике: белый фон #ffffff, светлые панели #f7f7f8, один мягкий пастельный акцент и тёмный текст #17191c. Убери шаблонные сетки 3 в ряд и оставь все шрифты и стили локальными.',
+          homework: 'Выберите референс-настроение и улучшите хотя бы один блок вашего сайта с помощью промпта из урока.'
+        },
+        {
+          id: 3,
+          num: '03',
+          duration: '12 мин',
+          pdfFile: 'lesson-03-legal-rf.pdf',
+          title: 'Юридическая часть в России: как не попасть на штрафы',
+          result: 'Закроете 6 главных требований 152-ФЗ и 168-ФЗ за 15 минут и подготовите уведомление в Роскомнадзор.',
+          videoEmbedUrl: '',
+          summary: [
+            'Пошагово разбираем 6 обязательных правил 2026 года: пустая галочка согласия под формой, отдельные страницы privacy.html / consent.html / offer.html, российская почта, закон о русском языке (168-ФЗ) и правила упоминания запрещённых соцсетей.',
+            'Заполняем ваши реквизиты самозанятого (НПД) или ИП во всех документах и разбираем бесплатную подачу уведомления на pd.rkn.gov.ru.'
+          ],
+          checklist: [
+            'Заполните ФИО, ИНН и российскую почту в privacy.html, consent.html и offer.html',
+            'Проверьте, что чекбокс согласия под формой не отмечен по умолчанию',
+            'Проверьте тексты кнопок на отсутствие лишних англицизмов (168-ФЗ)',
+            'Подайте уведомление оператора ПДн на портале pd.rkn.gov.ru'
+          ],
+          prompt: 'Проведи юридический аудит моего файла index.html для работы в РФ: найди все внешние ссылки/CDN, англицизмы в видимых кнопках (168-ФЗ), проверь пустой чекбокс согласия (152-ФЗ) и ссылки на privacy.html, consent.html, offer.html.',
+          homework: 'Откройте PDF-чек-лист урока 03 и проверьте ваш сайт по всем 6 пунктам — это также ваш сильный аргумент при продаже сайтов клиентам.'
+        },
+        {
+          id: 4,
+          num: '04',
+          duration: '15 мин',
+          pdfFile: 'lesson-04-crm-ydb.pdf',
+          title: 'Своя бесплатная CRM и заявки прямо в телефон',
+          result: 'Запустите личную CRM на базе YDB в российском дата-центре ru-central1 с безопасными уведомлениями в Telegram.',
+          videoEmbedUrl: '',
+          summary: [
+            'Пошагово создаём базу данных YDB Serverless в российском регионе ru-central1, загружаем Python-функцию index.py и подключаем защищённую Канбан-доску crm.html.',
+            'Настраиваем ALLOWED_ORIGIN под ваш домен и включаем обезличенный режим уведомлений (TG_ANONYMIZE=true), чтобы персональные данные клиентов не уходили за пределы РФ.'
+          ],
+          checklist: [
+            'Создайте базу YDB Serverless в регионе ru-central1',
+            'Создайте сервисный аккаунт с ролью ydb.editor',
+            'Задайте переменные YDB_ENDPOINT, YDB_DATABASE, CRM_ADMIN_PASSWORD, ALLOWED_ORIGIN, TG_ANONYMIZE=true',
+            'Вставьте URL функции в config.js и проверьте ответ {"ok": true}'
+          ],
+          prompt: 'У меня при обращении к Yandex Cloud Function вернулась ошибка [текст ошибки]. Подскажи пошагово, какую переменную окружения или настройку прав сервисного аккаунта проверить в консоли Yandex Cloud.',
+          homework: 'Подключите URL вашей функции в config.js, войдите в crm.html и создайте тестовую заявку.'
+        },
+        {
+          id: 5,
+          num: '05',
+          duration: '10 мин',
+          pdfFile: 'lesson-05-domain-deploy.pdf',
+          title: 'Выкладка в интернет и красивый домен .ru',
+          result: 'Опубликуете готовый сайт, форму брифа и CRM на собственном домене с бесплатным HTTPS.',
+          videoEmbedUrl: '',
+          summary: [
+            'Выгружаем проект на GitHub без частой ошибки с вложенной папкой, покупаем домен на Reg.ru и привязываем его через DNS.',
+            'Проводим живой финальный тест: отправляем заявку со смартфона и видим её в нашей CRM.'
+          ],
+          checklist: [
+            'Загрузите файлы прямо в корень репозитория GitHub (ветка main)',
+            'Включите GitHub Pages, укажите свой домен и Enforce HTTPS',
+            'Отправьте тестовую заявку с телефона и проверьте crm.html'
+          ],
+          prompt: 'Проверь, все ли пути к картинкам, шрифтам, стилям и страницам в моих файлах относительные (без слэша в начале), чтобы сайт одинаково чисто открывался на GitHub Pages и на основном домене.',
+          homework: 'Откройте ваш опубликованный домен с телефона по мобильному интернету и пройдите путь клиента до конца.'
+        },
+        {
+          id: 6,
+          num: '06',
+          duration: '10 мин',
+          pdfFile: 'lesson-06-orders-income.pdf',
+          title: 'Как брать первые заказы и окупать курс с 1 клиента',
+          result: 'Получите схему спокойного поиска первых заказов без съёмки лица, сбора ТЗ и пробития чеков по НПД.',
+          videoEmbedUrl: '',
+          summary: [
+            'Как превратить навык в стабильный доход: собирать ТЗ через ваш tz.html, показывать живые демо-сайты в 30-секундных роликах с экрана и легально пробивать чеки в приложении «Мой налог».',
+            'Разбираем формулу промпта для создания сильных демо-работ в портфолио за 1 вечер.'
+          ],
+          checklist: [
+            'Сделайте 2–3 сильных демо-сайта в разных стилях для портфолио',
+            'Запишите 3 коротких ролика с экрана (30–40 секунд) с показом вашей CRM и сайтов',
+            'Закрепите пост-навигацию со ссылкой на сайт в своём Telegram-канале'
+          ],
+          prompt: 'Собери одностраничный сайт-пример для портфолио в нише [бренд/ниша] на чистом HTML + CSS + JS (без внешних CDN). Журнальная асимметричная композиция без шаблонных карточек 3 в ряд, крупная дисплейная типографика, один яркий главный интерактив (ползунок До/После, перетаскиваемые стикеры или горизонтальный скролл), адаптив под телефон.',
+          homework: 'Соберите первый демо-кейс для портфолио и опубликуйте его в папке demo/ на своём домене — покажите результат в закрытом Telegram-канале!'
+        }
+      ];
+
+      const STORAGE_KEY = 'ai_course_session_v2';
+      const PROGRESS_KEY = 'ai_course_progress_v2';
+      const CHECKLIST_KEY = 'ai_course_checks_v2';
+
+      const loginGate = document.getElementById('loginGate');
+      const loginForm = document.getElementById('studentLoginForm');
+      const loginError = document.getElementById('loginError');
+      const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+      const openDemoBtn = document.getElementById('openDemoBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+
+      const portalHeaderTitle = document.getElementById('portalHeaderTitle');
+      const studentBadge = document.getElementById('studentBadge');
+      const headerDownloadBtn = document.getElementById('headerDownloadBtn');
+
+      const templatePortalView = document.getElementById('templatePortalView');
+      const coursePortalView = document.getElementById('coursePortalView');
+
+      // Template cabinet elements
+      const tplZipDownloadBtn = document.getElementById('tplZipDownloadBtn');
+      const tplQuickPdfBtn = document.getElementById('tplQuickPdfBtn');
+      const tplChecklistBox = document.getElementById('tplChecklistBox');
+      const promptFilterBar = document.getElementById('promptFilterBar');
+      const promptCardsGrid = document.getElementById('promptCardsGrid');
+
+      // Full course cabinet elements
+      const progressWrap = document.getElementById('progressWrap');
+      const progressText = document.getElementById('progressText');
+      const progressBar = document.getElementById('progressBar');
+      const lessonNav = document.getElementById('lessonNav');
+      const tgChannelCard = document.getElementById('tgChannelCard');
+      const tgChannelDesc = document.getElementById('tgChannelDesc');
+      const tgChannelBtn = document.getElementById('tgChannelBtn');
+      const downloadBtnMob = document.getElementById('downloadTemplateMobile');
+      const sidebarQuickPdfBtn = document.getElementById('sidebarQuickPdfBtn');
+      const templateNote = document.getElementById('templateNote');
+
+      const lessonMeta = document.getElementById('lessonMeta');
+      const lessonDoneTag = document.getElementById('lessonDoneTag');
+      const lessonTitle = document.getElementById('lessonTitle');
+      const lessonResultBox = document.getElementById('lessonResultBox');
+      const lessonResultText = document.getElementById('lessonResultText');
+      const lessonVideoBox = document.getElementById('lessonVideoBox');
+      const lessonResourcesBar = document.getElementById('lessonResourcesBar');
+      const lessonPdfBtn = document.getElementById('lessonPdfBtn');
+      const lessonZipInlineBtn = document.getElementById('lessonZipInlineBtn');
+      const lessonTgInlineBtn = document.getElementById('lessonTgInlineBtn');
+      const lessonBody = document.getElementById('lessonBody');
+      const lessonPromptWrap = document.getElementById('lessonPromptWrap');
+      const lessonPromptText = document.getElementById('lessonPromptText');
+      const copyPromptBtn = document.getElementById('copyPromptBtn');
+      const lessonHomeworkWrap = document.getElementById('lessonHomeworkWrap');
+      const lessonHomeworkText = document.getElementById('lessonHomeworkText');
+      const lessonFooterActions = document.getElementById('lessonFooterActions');
+      const toggleDoneBtn = document.getElementById('toggleDoneBtn');
+      const nextLessonBtn = document.getElementById('nextLessonBtn');
+
+      let session = null; // { mode: 'demo' | 'paid', tariff: 'template' | 'full', email, name, templateUrl, pdfBaseUrl, telegramChannelUrl }
+      let activeIndex = 0; // for demo: -1 = overview, 0..6 = locked preview
+      let activePromptCategory = 'Все';
+      let completedIds = [];
+      let checkedSteps = {};
+
+      try { completedIds = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '[]'); } catch { completedIds = []; }
+      try { checkedSteps = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || '{}'); } catch { checkedSteps = {}; }
+
+      function saveProgress() {
+        try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(completedIds)); } catch {}
+      }
+      function saveChecks() {
+        try { localStorage.setItem(CHECKLIST_KEY, JSON.stringify(checkedSteps)); } catch {}
+      }
+
+      function configureDownloadAnchor(el, url, downloadName) {
+        if (!el) return;
+        if (!url) {
+          el.href = 'course.html#tariffs';
+          el.removeAttribute('download');
+          el.removeAttribute('target');
+          el.removeAttribute('rel');
+          return;
+        }
+        const isExternal = /^https?:\/\//i.test(url);
+        el.href = url;
+        if (!isExternal && downloadName) {
+          el.setAttribute('download', downloadName);
+          el.removeAttribute('target');
+          el.removeAttribute('rel');
+        } else {
+          el.removeAttribute('download');
+          el.setAttribute('target', '_blank');
+          el.setAttribute('rel', 'noopener noreferrer');
+        }
+      }
+
+      function copyText(text, btn) {
+        const done = function () {
+          if (!btn) return;
+          const prev = btn.textContent;
+          btn.textContent = 'Скопировано ✓';
+          setTimeout(function () { btn.textContent = prev; }, 1700);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); } catch {}
+          document.body.removeChild(ta);
+        }
+      }
+
+      /* ==================== ОТДЕЛЬНЫЙ КАБИНЕТ ТАРИФА «ШАБЛОН + ПРОМПТЫ» (690 ₽) ==================== */
+      function renderTemplatePortal() {
+        const zipUrl = session.templateUrl || '';
+        const pdfUrl = session.pdfBaseUrl ? `${session.pdfBaseUrl}/guide-quick-start.pdf` : '';
+
+        configureDownloadAnchor(headerDownloadBtn, zipUrl, 'course-template-v1.zip');
+        configureDownloadAnchor(tplZipDownloadBtn, zipUrl, 'course-template-v1.zip');
+        configureDownloadAnchor(tplQuickPdfBtn, pdfUrl, 'guide-quick-start.pdf');
+
+        // Checklist
+        if (tplChecklistBox) {
+          tplChecklistBox.innerHTML = TEMPLATE_CHECKLIST.map(function (step, i) {
+            const key = 'tpl-' + i;
+            const checked = checkedSteps[key] ? 'checked' : '';
+            return `
+              <label class="chk-item flex items-start gap-2.5 p-3 rounded-xl bg-[#fafafb] border border-[#e7e8ea] cursor-pointer">
+                <input type="checkbox" data-check-key="${key}" ${checked} class="mt-0.5 w-4 h-4 accent-[#17191c] shrink-0" />
+                <span class="leading-snug">${step}</span>
+              </label>
+            `;
+          }).join('');
+          tplChecklistBox.querySelectorAll('[data-check-key]').forEach(function (inp) {
+            inp.addEventListener('change', function () {
+              checkedSteps[inp.getAttribute('data-check-key')] = inp.checked;
+              saveChecks();
+            });
+          });
+        }
+
+        // Prompt filter & cards
+        const categories = ['Все', ...Array.from(new Set(PROMPT_LIBRARY.map(function (p) { return p.category; })))];
+        if (promptFilterBar) {
+          promptFilterBar.innerHTML = categories.map(function (cat) {
+            const active = cat === activePromptCategory;
+            const cls = active
+              ? 'bg-[#17191c] text-white'
+              : 'bg-[#f7f7f8] text-[#17191c] hover:bg-[#e7e8ea]';
+            return `<button type="button" data-pcat="${cat}" class="h-8 px-3.5 rounded-full text-[12px] font-medium transition cursor-pointer ${cls}">${cat}</button>`;
+          }).join('');
+          promptFilterBar.querySelectorAll('[data-pcat]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              activePromptCategory = btn.getAttribute('data-pcat') || 'Все';
+              renderTemplatePortal();
+            });
+          });
+        }
+
+        if (promptCardsGrid) {
+          const items = activePromptCategory === 'Все'
+            ? PROMPT_LIBRARY
+            : PROMPT_LIBRARY.filter(function (p) { return p.category === activePromptCategory; });
+          promptCardsGrid.innerHTML = items.map(function (p) {
+            return `
+              <article class="rounded-2xl bg-[#fafafb] border border-[#e7e8ea] p-5 flex flex-col justify-between gap-3">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#e7e8ea] text-[11px] text-[#777b86]">${p.category}</span>
+                    <button type="button" data-copy-prompt="${p.id}" class="h-7 px-3 rounded-full bg-[#17191c] text-white text-[11px] font-medium hover:opacity-90 transition cursor-pointer">
+                      Скопировать
+                    </button>
+                  </div>
+                  <h3 class="font-medium text-[15px] text-[#17191c] leading-snug">${p.title}</h3>
+                  <p class="text-[13px] text-[#777b86] leading-relaxed m-0">${p.text}</p>
+                </div>
+              </article>
+            `;
+          }).join('');
+          promptCardsGrid.querySelectorAll('[data-copy-prompt]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const found = PROMPT_LIBRARY.find(function (x) { return x.id === btn.getAttribute('data-copy-prompt'); });
+              if (found) copyText(found.text, btn);
+            });
+          });
+        }
+      }
+
+      /* ==================== ПОЛНЫЙ УЧЕБНЫЙ ПОРТАЛ (1 490 ₽) + ДЕМО-ОБЗОР ==================== */
+      function updateProgressUi() {
+        const count = completedIds.length;
+        const pct = Math.round((count / LESSONS.length) * 100);
+        if (progressText) progressText.textContent = `${count} из ${LESSONS.length}`;
+        if (progressBar) progressBar.style.width = `${pct}%`;
+      }
+
+      function renderCourseNav() {
+        if (!lessonNav) return;
+        const isDemo = session.mode === 'demo';
+        let html = '';
+
+        if (isDemo) {
+          const ovActive = activeIndex === -1;
+          html += `
+            <button type="button" data-lesson-idx="-1" class="w-full px-3.5 py-3 rounded-2xl text-left flex items-center justify-between gap-2 transition cursor-pointer ${ovActive ? 'bg-[#17191c] text-white' : 'bg-[#d3e3fc]/70 text-[#17191c] hover:bg-[#d3e3fc]'}">
+              <div class="min-w-0">
+                <div class="text-[11px] opacity-75">ОБЗОР · БЕСПЛАТНО</div>
+                <div class="text-[13px] font-medium truncate">Как устроен кабинет</div>
+              </div>
+              <span class="text-[12px] shrink-0">→</span>
+            </button>
+          `;
+        }
+
+        html += LESSONS.map(function (l, idx) {
+          const unlocked = !isDemo;
+          const done = unlocked && completedIds.includes(l.id);
+          const isActive = idx === activeIndex;
+          const activeCls = isActive
+            ? 'bg-[#17191c] text-white'
+            : 'bg-[#fafafb] hover:bg-[#f1f2f5] text-[#17191c]';
+          return `
+            <button type="button" data-lesson-idx="${idx}" class="w-full px-3.5 py-3 rounded-2xl text-left flex items-center justify-between gap-2 transition cursor-pointer ${activeCls}">
+              <div class="min-w-0">
+                <div class="text-[11px] opacity-70">Урок ${l.num} · ${l.duration} · PDF</div>
+                <div class="text-[13px] font-medium truncate">${l.title}</div>
+              </div>
+              <span class="text-[12px] shrink-0">${done ? '✓' : (unlocked ? '→' : '🔒')}</span>
+            </button>
+          `;
+        }).join('');
+
+        lessonNav.innerHTML = html;
+        lessonNav.querySelectorAll('[data-lesson-idx]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeIndex = Number(btn.getAttribute('data-lesson-idx'));
+            renderCourseLesson();
+            renderCourseNav();
+          });
+        });
+      }
+
+      function renderCourseLesson() {
+        const isDemo = session.mode === 'demo';
+        const isOverview = isDemo && activeIndex === -1;
+        const l = isOverview ? DEMO_OVERVIEW : LESSONS[activeIndex];
+        if (!l) return;
+
+        const unlocked = isOverview || !isDemo;
+        const done = !isDemo && completedIds.includes(l.id);
+
+        if (lessonMeta) lessonMeta.textContent = isOverview ? 'ОБЗОР КАБИНЕТА · 3 МИНУТЫ' : `УРОК ${l.num} · ${l.duration.toUpperCase()}`;
+        if (lessonTitle) lessonTitle.textContent = l.title;
+        if (lessonDoneTag) lessonDoneTag.classList.toggle('hidden', !done);
+
+        if (l.result) {
+          lessonResultBox.classList.remove('hidden');
+          lessonResultText.textContent = l.result;
+        } else {
+          lessonResultBox.classList.add('hidden');
+        }
+
+        if (!unlocked) {
+          lessonVideoBox.innerHTML = `
+            <div class="w-full h-full flex flex-col items-center justify-center text-center p-6 bg-[#fafafb] text-[#17191c]">
+              <div class="w-12 h-12 rounded-full bg-[#fbe1d1] text-[#5d2a1a] flex items-center justify-center text-[20px] mb-3">🔒</div>
+              <p class="text-[17px] font-medium max-w-[400px]">Урок ${l.num} + PDF-конспект доступны в полном тарифе</p>
+              <p class="text-[13px] text-[#777b86] mt-1.5 max-w-[420px]">В тарифе «Мини-курс + шаблон + промпты» (1 490 ₽) открываются все 7 видеоуроков, 7 PDF-гайдов, архив шаблона и закрытый Telegram-канал с обновлениями навсегда.</p>
+              <a href="course.html#tariffs" class="mt-4 h-10 px-5 rounded-full bg-[#17191c] text-white text-[13px] font-medium inline-flex items-center hover:opacity-90">Выбрать тариф · от 690 ₽ →</a>
+            </div>
+          `;
+          lessonResourcesBar.classList.add('hidden');
+          lessonResourcesBar.classList.remove('flex');
+          lessonBody.innerHTML = '';
+          lessonPromptWrap.classList.add('hidden');
+          lessonHomeworkWrap.classList.add('hidden');
+          toggleDoneBtn.classList.add('hidden');
+          nextLessonBtn.classList.remove('hidden');
+          return;
+        }
+
+        // Video slot
+        if (l.videoEmbedUrl) {
+          lessonVideoBox.innerHTML = `<iframe src="${l.videoEmbedUrl}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+        } else if (isOverview) {
+          lessonVideoBox.innerHTML = `
+            <div class="w-full h-full flex flex-col items-center justify-center text-center p-6 bg-white text-[#17191c]">
+              <span class="px-3 py-1 rounded-full bg-[#d3e3fc] text-[#17191c] text-[11px] font-medium uppercase tracking-wider mb-3">Обзор системы</span>
+              <p class="serif-ed text-[24px] sm:text-[28px] max-w-[460px] leading-tight">Короткие видео с экрана, PDF-конспекты и закрытый Telegram-канал</p>
+              <p class="text-[13px] text-[#777b86] mt-2 max-w-[420px]">В полном тарифе (1 490 ₽) открываются все 7 уроков. Для тех, кому нужен только шаблон и промпты (690 ₽) — отдельный чистый кабинет без замков.</p>
+              <a href="course.html#tariffs" class="mt-4 h-10 px-5 rounded-full bg-[#17191c] text-white text-[13px] font-medium inline-flex items-center hover:opacity-90">Выбрать тариф →</a>
+            </div>
+          `;
+        } else {
+          lessonVideoBox.innerHTML = `
+            <div class="w-full h-full flex flex-col items-center justify-center text-center p-6 bg-[#fafafb] text-[#17191c]">
+              <span class="px-3 py-1 rounded-full bg-[#fbe1d1] text-[#5d2a1a] text-[11px] font-medium uppercase tracking-wider mb-3">Видеоурок ${l.num}</span>
+              <p class="text-[16px] font-medium max-w-[420px]">Сюда вставляется ссылка на ваше видео (VK Видео / Rutube / Kinescope)</p>
+              <p class="text-[12px] text-[#777b86] mt-1.5">Укажите URL плеера в поле <code>videoEmbedUrl</code> урока ${l.num} в файле <code>learn.html</code></p>
+            </div>
+          `;
+        }
+
+        // Resources bar (PDF + ZIP + TG) — ONLY for paid full course
+        if (!isDemo && l.pdfFile && session.pdfBaseUrl) {
+          lessonResourcesBar.classList.remove('hidden');
+          lessonResourcesBar.classList.add('flex');
+          configureDownloadAnchor(lessonPdfBtn, `${session.pdfBaseUrl}/${l.pdfFile}`, l.pdfFile);
+          configureDownloadAnchor(lessonZipInlineBtn, session.templateUrl || '', 'course-template-v1.zip');
+          lessonTgInlineBtn.href = session.telegramChannelUrl || 'https://t.me/ai_anastasiy';
+        } else {
+          lessonResourcesBar.classList.add('hidden');
+          lessonResourcesBar.classList.remove('flex');
+        }
+
+        // Body + Interactive checklist
+        const paragraphs = (l.summary || []).map(function (p) { return `<p class="m-0">${p}</p>`; }).join('');
+        const checks = l.checklist && l.checklist.length
+          ? `<div class="pt-2"><h3 class="text-[14px] font-medium text-[#17191c] mb-2.5">${isOverview ? 'Сравнение двух кабинетов:' : 'Интерактивный чек-лист урока:'}</h3><div class="space-y-2">${l.checklist.map(function (c, ci) {
+              const cKey = `lesson-${l.id}-${ci}`;
+              const checked = checkedSteps[cKey] ? 'checked' : '';
+              return `
+                <label class="chk-item flex items-start gap-2.5 p-3 rounded-xl bg-[#fafafb] border border-[#e7e8ea] text-[13px] text-[#17191c] cursor-pointer">
+                  <input type="checkbox" data-check-key="${cKey}" ${checked} class="mt-0.5 w-4 h-4 accent-[#17191c] shrink-0" />
+                  <span class="leading-snug">${c}</span>
+                </label>
+              `;
+            }).join('')}</div></div>`
+          : '';
+        lessonBody.innerHTML = paragraphs + checks;
+        lessonBody.querySelectorAll('[data-check-key]').forEach(function (inp) {
+          inp.addEventListener('change', function () {
+            checkedSteps[inp.getAttribute('data-check-key')] = inp.checked;
+            saveChecks();
+          });
+        });
+
+        // Prompt
+        if (l.prompt) {
+          lessonPromptWrap.classList.remove('hidden');
+          lessonPromptText.textContent = l.prompt;
+        } else {
+          lessonPromptWrap.classList.add('hidden');
+        }
+
+        // Homework
+        if (l.homework) {
+          lessonHomeworkWrap.classList.remove('hidden');
+          lessonHomeworkText.textContent = l.homework;
+        } else {
+          lessonHomeworkWrap.classList.add('hidden');
+        }
+
+        if (isOverview) {
+          toggleDoneBtn.classList.add('hidden');
+          nextLessonBtn.textContent = 'Посмотреть программу →';
+        } else {
+          toggleDoneBtn.classList.remove('hidden');
+          toggleDoneBtn.textContent = done ? 'Снять отметку «Пройден»' : 'Отметить пройденным ✓';
+          nextLessonBtn.textContent = 'Следующий урок →';
+        }
+      }
+
+      /* ==================== ВХОД В НУЖНЫЙ КАБИНЕТ ==================== */
+      function enterPortal(nextSession) {
+        session = nextSession;
+        loginGate.classList.add('hidden');
+
+        // 1. Отдельный кабинет для тарифа 690 ₽ («Шаблон + промпты») — без замков!
+        if (session.mode === 'paid' && session.tariff === 'template') {
+          templatePortalView.classList.remove('hidden');
+          coursePortalView.classList.add('hidden');
+          portalHeaderTitle.textContent = 'Набор «Шаблон + промпты»';
+          studentBadge.textContent = `${session.email} · Доступ навсегда`;
+          renderTemplatePortal();
+          return;
+        }
+
+        // 2. Полный мини-курс (1 490 ₽) или Обзорный Демо-режим
+        templatePortalView.classList.add('hidden');
+        coursePortalView.classList.remove('hidden');
+
+        if (session.mode === 'paid') {
+          activeIndex = 0;
+          portalHeaderTitle.textContent = 'Мини-курс «Сайты с помощью ИИ»';
+          studentBadge.textContent = `${session.email} · Полный доступ навсегда`;
+          progressWrap.classList.remove('hidden');
+
+          configureDownloadAnchor(headerDownloadBtn, session.templateUrl || '', 'course-template-v1.zip');
+          configureDownloadAnchor(downloadBtnMob, session.templateUrl || '', 'course-template-v1.zip');
+
+          if (session.pdfBaseUrl && sidebarQuickPdfBtn) {
+            sidebarQuickPdfBtn.classList.remove('hidden');
+            sidebarQuickPdfBtn.classList.add('inline-flex');
+            configureDownloadAnchor(sidebarQuickPdfBtn, `${session.pdfBaseUrl}/guide-quick-start.pdf`, 'guide-quick-start.pdf');
+          }
+
+          templateNote.textContent = 'Архив шаблона и все 7 PDF-конспектов доступны прямо с сайта.';
+
+          if (session.telegramChannelUrl) {
+            tgChannelDesc.textContent = 'Ваша персональная ссылка-приглашение активна: свежие промпты, обновления шаблонов и разборы.';
+            tgChannelBtn.href = session.telegramChannelUrl;
+            tgChannelBtn.textContent = 'Войти в закрытый канал →';
+          } else {
+            tgChannelDesc.textContent = 'Напишите в Telegram с вашей почтой — пришлём персональное приглашение в закрытый канал учеников (или добавьте COURSE_TG_CHANNEL_URL в Yandex Cloud).';
+            tgChannelBtn.href = 'https://t.me/ai_anastasiy';
+            tgChannelBtn.textContent = 'Получить приглашение в канал →';
+          }
+        } else {
+          activeIndex = -1;
+          portalHeaderTitle.textContent = 'Обзор личного кабинета';
+          studentBadge.textContent = 'Ознакомительный просмотр';
+          progressWrap.classList.add('hidden');
+
+          configureDownloadAnchor(headerDownloadBtn, '', '');
+          configureDownloadAnchor(downloadBtnMob, '', '');
+          if (sidebarQuickPdfBtn) {
+            sidebarQuickPdfBtn.classList.add('hidden');
+            sidebarQuickPdfBtn.classList.remove('inline-flex');
+          }
+          templateNote.textContent = 'ZIP-архив и 7 PDF-конспектов открываются сразу после оплаты.';
+          tgChannelDesc.textContent = 'Доступ в закрытый Telegram-канал открывается автоматически ученикам полного тарифа (1 490 ₽).';
+          tgChannelBtn.href = 'course.html#tariffs';
+          tgChannelBtn.removeAttribute('target');
+          tgChannelBtn.textContent = 'Открыть в полном тарифе →';
+        }
+
+        updateProgressUi();
+        renderCourseNav();
+        renderCourseLesson();
+      }
+
+      copyPromptBtn?.addEventListener('click', function () {
+        copyText(lessonPromptText.textContent || '', copyPromptBtn);
+      });
+
+      toggleDoneBtn?.addEventListener('click', function () {
+        if (!session || session.mode !== 'paid') return;
+        const l = LESSONS[activeIndex];
+        if (!l) return;
+        const idx = completedIds.indexOf(l.id);
+        if (idx === -1) completedIds.push(l.id);
+        else completedIds.splice(idx, 1);
+        saveProgress();
+        updateProgressUi();
+        renderCourseNav();
+        renderCourseLesson();
+      });
+
+      nextLessonBtn?.addEventListener('click', function () {
+        if (session && session.mode === 'demo' && activeIndex === -1) {
+          activeIndex = 0;
+        } else {
+          activeIndex = (activeIndex + 1) % LESSONS.length;
+        }
+        renderCourseNav();
+        renderCourseLesson();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      openDemoBtn?.addEventListener('click', function () {
+        enterPortal({ mode: 'demo', tariff: 'demo', email: '', templateUrl: '', pdfBaseUrl: '', telegramChannelUrl: '' });
+      });
+
+      logoutBtn?.addEventListener('click', function () {
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+        session = null;
+        templatePortalView.classList.add('hidden');
+        coursePortalView.classList.add('hidden');
+        loginGate.classList.remove('hidden');
+      });
+
+      loginForm?.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        loginError.classList.add('hidden');
+        const email = (document.getElementById('stEmail')?.value || '').trim().toLowerCase();
+        const code = (document.getElementById('stCode')?.value || '').trim().toUpperCase();
+
+        if (!email || code.length < 4) {
+          loginError.textContent = 'Введите электронную почту и код доступа.';
+          loginError.classList.remove('hidden');
+          return;
+        }
+
+        const apiUrl = (window.AI_CRM_CONFIG && window.AI_CRM_CONFIG.yandexApiUrl || '').trim();
+        if (!apiUrl) {
+          loginError.textContent = 'Не указан URL функции Yandex Cloud в config.js.';
+          loginError.classList.remove('hidden');
+          return;
+        }
+
+        loginSubmitBtn.disabled = true;
+        loginSubmitBtn.textContent = 'Проверяем доступ...';
+
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'verify_course_access',
+              email: email,
+              code: code
+            })
+          });
+          const data = await res.json().catch(function () { return {}; });
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || 'Неверная почта или код доступа');
+          }
+
+          const newSession = {
+            mode: 'paid',
+            email: email,
+            name: data.name || '',
+            tariff: data.tariff || 'full',
+            templateUrl: data.templateUrl || '',
+            pdfBaseUrl: data.pdfBaseUrl || '',
+            telegramChannelUrl: data.telegramChannelUrl || ''
+          };
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(newSession)); } catch {}
+          enterPortal(newSession);
+        } catch (err) {
+          loginError.textContent = (err && err.message) || 'Не удалось проверить доступ.';
+          loginError.classList.remove('hidden');
+        } finally {
+          loginSubmitBtn.disabled = false;
+          loginSubmitBtn.textContent = 'Войти в кабинет';
+        }
+      });
+
+      // Поддержка ?email=&code=, ?demo=1 и сохранённой сессии
+      const params = new URLSearchParams(window.location.search);
+      const qEmail = (params.get('email') || '').trim();
+      const qCode = (params.get('code') || '').trim().toUpperCase();
+      if (qEmail && document.getElementById('stEmail')) document.getElementById('stEmail').value = qEmail;
+      if (qCode && document.getElementById('stCode')) document.getElementById('stCode').value = qCode;
+
+      if (params.get('demo') === '1') {
+        enterPortal({ mode: 'demo', tariff: 'demo', email: '', templateUrl: '', pdfBaseUrl: '', telegramChannelUrl: '' });
+      } else if (!qEmail && !qCode) {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (saved && saved.mode === 'paid' && saved.email) {
+            enterPortal(saved);
+          }
+        } catch {}
+      }
+    })();
+  </script>
+</body>
+</html>
