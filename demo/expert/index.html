@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Полина Орлова — Креативный директор · Интерактивная визитка</title>
+  <meta name="description" content="Интерактивная визитка-таплинк в формате рабочего стола с перетаскиваемыми стикерами, голографическим бейджем и всплывающими мини-окнами." />
+  <link rel="stylesheet" href="assets/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Живой мягкий градиентный стол -->
+  <div class="canvas-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <div class="dot-grid"></div>
+  </div>
+
+  <!-- ИНТЕРАКТИВНЫЙ СТОЛ С ПЕРЕТАСКИВАЕМЫМИ СТИКЕРАМИ (ДЕСКТОП) -->
+  <main class="desk" id="desk">
+    <!-- Перетаскиваемый стикер 1: Статус -->
+    <div class="sticker sticker-yellow draggable" data-default-x="7%" data-default-y="14%" style="left: 7%; top: 14%; --rot: -6deg;">
+      <span class="sticker-pin" aria-hidden="true"></span>
+      <strong>Свободна на 2 проекта</strong>
+      <span>Январь — Февраль 2026</span>
+    </div>
+
+    <!-- Перетаскиваемый стикер 2: Локация и клик-счётчик лайков -->
+    <button type="button" class="sticker sticker-pink draggable" id="heartSticker" data-default-x="74%" data-default-y="16%" style="left: 74%; top: 16%; --rot: 5deg;">
+      <span class="sticker-emoji" aria-hidden="true">♥</span>
+      <span><strong id="heartCount">128</strong> благодарных клиентов</span>
+    </button>
+
+    <!-- Перетаскиваемый стикер 3: Быстрый тег -->
+    <div class="sticker sticker-violet draggable" data-default-x="9%" data-default-y="68%" style="left: 9%; top: 68%; --rot: 4deg;">
+      <span>✦ Визуал брендов</span>
+      <span>✦ Упаковка соцсетей</span>
+      <span>✦ Креативные съёмки</span>
+    </div>
+
+    <!-- Перетаскиваемый стикер 4: Мини-подсказка -->
+    <div class="sticker sticker-mint draggable" data-default-x="73%" data-default-y="70%" style="left: 73%; top: 70%; --rot: -4deg;">
+      <strong>Потяни любой стикер</strong>
+      <span>Этот стол интерактивный ↗</span>
+    </div>
+
+    <!-- ЦЕНТРАЛЬНЫЙ КОЛЛЕКЦИОННЫЙ БЕЙДЖ-ТАПЛИНК (С 3D ГОЛОГРАФИЧЕСКИМ БЛИКОМ) -->
+    <section class="pass-wrap" aria-label="Визитка специалиста">
+      <div class="pass-card" id="passCard">
+        <div class="pass-holo" id="passHolo" aria-hidden="true"></div>
+
+        <!-- Отверстие бейджа -->
+        <div class="pass-slot" aria-hidden="true"></div>
+
+        <div class="pass-header">
+          <div class="avatar-ring">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="avGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FF6B4A"/>
+                  <stop offset="50%" stop-color="#8B5CF6"/>
+                  <stop offset="100%" stop-color="#38BDF8"/>
+                </linearGradient>
+              </defs>
+              <rect width="120" height="120" rx="60" fill="url(#avGrad)"/>
+              <circle cx="60" cy="46" r="18" fill="#FFFDF9"/>
+              <path d="M28 104 C32 80 46 70 60 70 C74 70 88 80 92 104" fill="#FFFDF9"/>
+            </svg>
+          </div>
+          <span class="pass-badge-pill">● Онлайн · Москва</span>
+        </div>
+
+        <h1 class="pass-name">Полина Орлова</h1>
+        <p class="pass-role">Креативный продюсер и дизайнер визуальных концепций для брендов и экспертов</p>
+
+        <!-- КОМПАКТНЫЕ КНОПКИ ТАПЛИНКА -->
+        <div class="pass-links">
+          <button type="button" class="pass-btn pass-btn-main" data-open-win="winBooking">
+            <span class="btn-icon">✉</span>
+            <span class="btn-text">
+              <strong>Написать и обсудить проект</strong>
+              <small>Отвечаю лично в течение часа</small>
+            </span>
+            <span class="btn-go">→</span>
+          </button>
+
+          <div class="pass-btn-row">
+            <button type="button" class="pass-btn" data-open-win="winPrice">
+              <span class="btn-icon">₽</span>
+              <span class="btn-text"><strong>Прайс-лист</strong></span>
+            </button>
+            <button type="button" class="pass-btn" data-open-win="winWorks">
+              <span class="btn-icon">✦</span>
+              <span class="btn-text"><strong>Работы</strong></span>
+            </button>
+          </div>
+
+          <div class="pass-btn-row">
+            <button type="button" class="pass-btn pass-btn-soft" data-copy="@orlova_creative">
+              <span class="btn-text"><strong>Telegram</strong><small>@orlova_creative</small></span>
+            </button>
+            <button type="button" class="pass-btn pass-btn-soft" data-copy="hi@orlova-studio.ru">
+              <span class="btn-text"><strong>Почта</strong><small>hi@orlova-studio.ru</small></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pass-foot">
+          <button type="button" class="reset-desk-btn" id="resetDeskBtn">↺ Собрать стикеры на место</button>
+          <a href="https://ai-anastasiy.ru" target="_blank" rel="noopener noreferrer" class="credit-link">ai-anastasiy.ru ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВСПЛЫВАЮЩЕЕ МИНИ-ОКНО 1: ПРАЙС-ЛИСТ (МОЖНО ПЕРЕТАСКИВАТЬ!) -->
+    <div class="mini-window" id="winPrice" role="dialog" aria-label="Прайс-лист" hidden>
+      <div class="win-bar" data-drag-handle>
+        <div class="win-dots">
+          <button type="button" class="win-dot dot-close" data-close-win aria-label="Закрыть окно"></button>
+          <span class="win-dot dot-y"></span>
+          <span class="win-dot dot-g"></span>
+        </div>
+        <span class="win-title">Прайс и форматы · 2026</span>
+      </div>
+      <div class="win-body">
+        <div class="win-item">
+          <div>
+            <strong>Разбор бренда (60 мин)</strong>
+            <p>Аудит визуала, упаковка шапки и план контента на месяц</p>
+          </div>
+          <span class="win-price">7 500 ₽</span>
+        </div>
+        <div class="win-item">
+          <div>
+            <strong>Визуальная концепция</strong>
+            <p>Мудборд, цвета, шрифты, референсы съёмки и гайдлайн</p>
+          </div>
+          <span class="win-price">24 000 ₽</span>
+        </div>
+        <div class="win-item">
+          <div>
+            <strong>Запуск под ключ</strong>
+            <p>Концепция + продюсирование съёмки + оформление площадки</p>
+          </div>
+          <span class="win-price">58 000 ₽</span>
+        </div>
+        <button type="button" class="pass-btn pass-btn-main win-cta" data-open-win="winBooking">
+          <span class="btn-text"><strong>Забронировать слот →</strong></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ВСПЛЫВАЮЩЕЕ МИНИ-ОКНО 2: ИЗБРАННЫЕ РАБОТЫ -->
+    <div class="mini-window" id="winWorks" role="dialog" aria-label="Избранные работы" hidden>
+      <div class="win-bar" data-drag-handle>
+        <div class="win-dots">
+          <button type="button" class="win-dot dot-close" data-close-win aria-label="Закрыть окно"></button>
+          <span class="win-dot dot-y"></span>
+          <span class="win-dot dot-g"></span>
+        </div>
+        <span class="win-title">Галерея проектов</span>
+      </div>
+      <div class="win-body works-cards">
+        <div class="work-tile wt-1">
+          <span class="wt-tag">БРЕНД ОДЕЖДЫ · 2026</span>
+          <strong>SOLA KNIT</strong>
+          <p>Весенний кампейн и упаковка каталога — рост конверсии на 38%.</p>
+        </div>
+        <div class="work-tile wt-2">
+          <span class="wt-tag">КОФЕЙНЯ · 2025</span>
+          <strong>MIMO ROASTERS</strong>
+          <p>Айдентика стаканов, мерч и визуал для запуска 3 точек.</p>
+        </div>
+        <div class="work-tile wt-3">
+          <span class="wt-tag">ОНЛАЙН-ПРОЕКТ · 2026</span>
+          <strong>AURA STUDIO</strong>
+          <p>Полный редизайн презентаций, соцсетей и посадочной страницы.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ВСПЛЫВАЮЩЕЕ МИНИ-ОКНО 3: БЫСТРАЯ ЗАЯВКА -->
+    <div class="mini-window" id="winBooking" role="dialog" aria-label="Быстрая заявка" hidden>
+      <div class="win-bar" data-drag-handle>
+        <div class="win-dots">
+          <button type="button" class="win-dot dot-close" data-close-win aria-label="Закрыть окно"></button>
+          <span class="win-dot dot-y"></span>
+          <span class="win-dot dot-g"></span>
+        </div>
+        <span class="win-title">Написать Полине</span>
+      </div>
+      <form class="win-body win-form" id="deskForm" novalidate>
+        <input type="text" id="dfName" placeholder="Как вас зовут?" required />
+        <input type="text" id="dfContact" placeholder="Ваш Telegram (@ник) или телефон" required />
+        <textarea id="dfMsg" rows="3" placeholder="Коротко о задаче и желаемых сроках..."></textarea>
+        <p class="df-status" id="dfStatus" aria-live="polite"></p>
+        <button type="submit" class="pass-btn pass-btn-main win-cta">
+          <span class="btn-text"><strong>Отправить сообщение →</strong></span>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <div class="pop-toast" id="popToast" role="status" aria-live="polite">Скопировано</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

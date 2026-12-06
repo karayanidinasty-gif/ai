@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2019"/>
+      <stop offset="55%" stop-color="#12130F"/>
+      <stop offset="100%" stop-color="#0A0B08"/>
+    </linearGradient>
+    <radialGradient id="rimLight" cx="72%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#D2FF00" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#D2FF00" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#D2FF00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="visorGrad" x1="250" y1="290" x2="590" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A1D12"/>
+      <stop offset="35%" stop-color="#D2FF00"/>
+      <stop offset="68%" stop-color="#89B300"/>
+      <stop offset="100%" stop-color="#161810"/>
+    </linearGradient>
+    <linearGradient id="suitGrad" x1="180" y1="540" x2="620" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#272921"/>
+      <stop offset="50%" stop-color="#171913"/>
+      <stop offset="100%" stop-color="#0E0F0B"/>
+    </linearGradient>
+    <pattern id="carbon" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#23261E" fill-opacity="0.45"/>
+      <rect x="6" y="6" width="6" height="6" fill="#23261E" fill-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bgGrad)"/>
+  <rect width="800" height="1000" fill="url(#rimLight)"/>
+
+  <!-- Editorial architectural grid lines -->
+  <g stroke="#F3F3EE" stroke-opacity="0.06" stroke-width="1">
+    <line x1="120" y1="0" x2="120" y2="1000"/>
+    <line x1="680" y1="0" x2="680" y2="1000"/>
+    <line x1="0" y1="220" x2="800" y2="220"/>
+    <line x1="0" y1="780" x2="800" y2="780"/>
+  </g>
+
+  <!-- Giant watermark 07 -->
+  <text x="40" y="210" font-family="Oswald, Impact, sans-serif" font-size="220" font-weight="700" fill="#F3F3EE" fill-opacity="0.045" letter-spacing="-8">07</text>
+
+  <!-- Driver shoulders & racing suit -->
+  <path d="M90 1000 C115 760 185 620 295 570 L400 548 L505 570 C615 620 685 760 710 1000 Z" fill="url(#suitGrad)" stroke="#F3F3EE" stroke-opacity="0.14" stroke-width="2"/>
+  <path d="M90 1000 C115 760 185 620 295 570 L400 548 L505 570 C615 620 685 760 710 1000 Z" fill="url(#carbon)"/>
+
+  <!-- Suit collar & acid-lime technical seams -->
+  <path d="M312 566 L400 612 L488 566" stroke="#D2FF00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M225 680 L300 1000" stroke="#D2FF00" stroke-opacity="0.7" stroke-width="3"/>
+  <path d="M575 680 L500 1000" stroke="#D2FF00" stroke-opacity="0.7" stroke-width="3"/>
+  <line x1="400" y1="612" x2="400" y2="1000" stroke="#F3F3EE" stroke-opacity="0.18" stroke-width="2"/>
+
+  <!-- HANS neck collar silhouette -->
+  <path d="M300 545 C315 510 485 510 500 545 L515 585 C460 618 340 618 285 585 Z" fill="#141610" stroke="#F3F3EE" stroke-opacity="0.22" stroke-width="2"/>
+
+  <!-- Futuristic full-face carbon racing helmet -->
+  <path d="M210 385 C208 215 305 145 415 145 C530 145 604 226 604 365 C604 475 548 548 446 558 L330 558 C248 552 212 490 210 385 Z" fill="#151712" stroke="#F3F3EE" stroke-opacity="0.26" stroke-width="2.5"/>
+  <path d="M210 385 C208 215 305 145 415 145 C530 145 604 226 604 365 C604 475 548 548 446 558 L330 558 C248 552 212 490 210 385 Z" fill="url(#carbon)"/>
+
+  <!-- Volt aerodynamic crest highlight -->
+  <path d="M325 162 C410 142 505 166 565 238" stroke="#D2FF00" stroke-width="6" stroke-linecap="round"/>
+  <path d="M250 475 L350 475" stroke="#D2FF00" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Glowing Acid-Volt Iridium Visor -->
+  <path d="M244 316 C320 296 475 294 580 318 C588 358 584 398 566 422 C474 442 336 442 252 418 C238 386 238 348 244 316 Z" fill="url(#visorGrad)" stroke="#D2FF00" stroke-width="2"/>
+  <path d="M274 334 C350 322 452 322 544 338" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Chin vents -->
+  <g fill="#0A0B08" stroke="#F3F3EE" stroke-opacity="0.2">
+    <rect x="366" y="476" width="68" height="10" rx="5"/>
+    <rect x="380" y="498" width="40" height="8" rx="4"/>
+  </g>
+
+  <!-- Minimal HUD markers -->
+  <g font-family="monospace" font-size="13" fill="#F3F3EE" fill-opacity="0.55" letter-spacing="2">
+    <text x="48" y="64">PILOT // 07</text>
+    <text x="615" y="64" fill="#D2FF00">FIA 8860</text>
+    <text x="48" y="952">CARBON SHELL · VOLT EDITION</text>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" fill="none">
+  <defs>
+    <radialGradient id="studioBg" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#25281F"/>
+      <stop offset="65%" stop-color="#141511"/>
+      <stop offset="100%" stop-color="#0B0C09"/>
+    </radialGradient>
+    <linearGradient id="shellGrad" x1="210" y1="160" x2="710" y2="660" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#31352A"/>
+      <stop offset="45%" stop-color="#181A14"/>
+      <stop offset="100%" stop-color="#0D0E0A"/>
+    </linearGradient>
+    <linearGradient id="visorShine" x1="420" y1="300" x2="730" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171B0E"/>
+      <stop offset="32%" stop-color="#D2FF00"/>
+      <stop offset="65%" stop-color="#7EA600"/>
+      <stop offset="100%" stop-color="#11130C"/>
+    </linearGradient>
+    <pattern id="forgedCarbon" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="7" height="7" fill="#292D23" fill-opacity="0.45"/>
+      <rect x="7" y="7" width="7" height="7" fill="#1F221A" fill-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <rect width="900" height="900" fill="url(#studioBg)"/>
+
+  <!-- Brutalist concrete pedestal -->
+  <path d="M180 680 L720 680 L780 900 L120 900 Z" fill="#181915" stroke="#F3F3EE" stroke-opacity="0.1" stroke-width="1.5"/>
+  <ellipse cx="455" cy="672" rx="220" ry="26" fill="#060705" fill-opacity="0.78"/>
+  <ellipse cx="455" cy="672" rx="170" ry="12" fill="#D2FF00" fill-opacity="0.12"/>
+
+  <!-- Rear aerodynamic spoiler -->
+  <path d="M168 380 L254 335 L268 465 L190 486 Z" fill="#151712" stroke="#D2FF00" stroke-width="2.5"/>
+
+  <!-- Main helmet shell -->
+  <path d="M196 472 C194 265 322 174 476 174 C624 174 720 272 720 436 C720 558 648 642 528 654 L318 654 C236 646 198 576 196 472 Z" fill="url(#shellGrad)" stroke="#F3F3EE" stroke-opacity="0.28" stroke-width="2.5"/>
+  <path d="M196 472 C194 265 322 174 476 174 C624 174 720 272 720 436 C720 558 648 642 528 654 L318 654 C236 646 198 576 196 472 Z" fill="url(#forgedCarbon)"/>
+
+  <!-- Geometric Acid-Volt racing livery -->
+  <path d="M276 236 C375 186 508 188 612 246" stroke="#D2FF00" stroke-width="12" stroke-linecap="round"/>
+  <path d="M236 534 L450 534 L495 574 L646 574" stroke="#D2FF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M250 488 L370 488" stroke="#F3F3EE" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Reflective Iridium Visor -->
+  <path d="M432 320 C524 304 636 310 712 346 C724 398 716 456 686 488 C600 508 508 504 442 478 C422 428 420 368 432 320 Z" fill="url(#visorShine)" stroke="#D2FF00" stroke-width="3"/>
+  <path d="M466 346 C540 338 618 344 680 366" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Visor pivot bolt -->
+  <circle cx="412" cy="402" r="24" fill="#12130F" stroke="#D2FF00" stroke-width="3"/>
+  <circle cx="412" cy="402" r="8" fill="#D2FF00"/>
+
+  <!-- Subtle 07 emblem on side -->
+  <text x="275" y="424" font-family="Oswald, Impact, sans-serif" font-size="84" font-weight="700" fill="#F3F3EE" fill-opacity="0.88">07</text>
+</svg>

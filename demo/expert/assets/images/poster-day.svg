@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" fill="none">
+  <defs>
+    <linearGradient id="studioBackdrop" x1="0" y1="0" x2="720" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A1A1A"/>
+      <stop offset="55%" stop-color="#111111"/>
+      <stop offset="100%" stop-color="#070707"/>
+    </linearGradient>
+    <radialGradient id="redSpot" cx="68%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#FF2E00" stop-opacity="0.58"/>
+      <stop offset="55%" stop-color="#FF2E00" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#FF2E00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="720" height="900" fill="url(#studioBackdrop)"/>
+  <rect width="720" height="900" fill="url(#redSpot)"/>
+
+  <!-- Bold NYC loft studio grid -->
+  <g stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1">
+    <line x1="90" y1="0" x2="90" y2="900"/>
+    <line x1="630" y1="0" x2="630" y2="900"/>
+    <line x1="0" y1="180" x2="720" y2="180"/>
+    <line x1="0" y1="720" x2="720" y2="720"/>
+  </g>
+
+  <!-- Oversized graphic backdrop typography -->
+  <text x="48" y="340" font-family="Oswald, Impact, sans-serif" font-size="220" font-weight="700" fill="#FFFFFF" fill-opacity="0.06" letter-spacing="-8">KIRA</text>
+
+  <!-- Sculptural High-Fashion Editorial Silhouette (blazer + sunglasses + vermilion accent) -->
+  <!-- Shoulders / Oversized Structured Coat -->
+  <path d="M96 900 L146 565 L278 505 L360 538 L442 505 L574 565 L624 900 Z" fill="#0B0B0B" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
+  <path d="M278 505 L360 660 L442 505" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" fill="#171717"/>
+  <!-- Red pocket square / tag accent -->
+  <rect x="444" y="612" width="52" height="10" fill="#FF2E00"/>
+
+  <!-- Neck & Sculptural Portrait Profile -->
+  <rect x="328" y="420" width="64" height="96" fill="#2A2A2A"/>
+  <ellipse cx="360" cy="340" rx="88" ry="112" fill="#1E1E1E" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2"/>
+  <!-- Sleek Editorial Bob Silhouette -->
+  <path d="M262 365 C254 245 310 198 366 198 C428 198 468 252 462 372 L442 418 C442 340 434 278 394 258 C342 234 282 268 282 365 Z" fill="#080808"/>
+  <!-- Sharp Minimalist Studio Sunglasses -->
+  <path d="M286 322 H434 L424 356 H372 L360 340 L348 356 H296 Z" fill="#050505" stroke="#FF2E00" stroke-width="2.5"/>
+  <line x1="304" y1="332" x2="342" y2="332" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2"/>
+  <line x1="382" y1="332" x2="418" y2="332" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2"/>
+
+  <!-- Studio Flash Frame Corner Marks -->
+  <g stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="2">
+    <path d="M36 66 V36 H66"/>
+    <path d="M654 36 H684 V66"/>
+    <path d="M36 834 V864 H66"/>
+    <path d="M654 864 H684 V834"/>
+  </g>
+
+  <!-- Raw editorial camera metadata -->
+  <g font-family="monospace" font-size="13" fill="#FFFFFF" fill-opacity="0.6" letter-spacing="2">
+    <text x="48" y="88">LOOK 01 // ART DIRECTION</text>
+    <text x="536" y="88" fill="#FF2E00">REC ● 2026</text>
+    <text x="48" y="838">MOSCOW · CREATIVE STUDIO</text>
+  </g>
+</svg>

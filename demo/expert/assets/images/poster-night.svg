@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" fill="none">
+  <defs>
+    <linearGradient id="vermilionBg" x1="0" y1="0" x2="720" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF2E00"/>
+      <stop offset="65%" stop-color="#C82200"/>
+      <stop offset="100%" stop-color="#150805"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="720" height="900" fill="url(#vermilionBg)"/>
+
+  <!-- Bold Brutalist Typography Poster -->
+  <g font-family="Oswald, Impact, sans-serif" font-weight="700" fill="#0B0B0B" letter-spacing="-4">
+    <text x="42" y="210" font-size="148">VISUAL</text>
+    <text x="42" y="346" font-size="148" fill="#FFFFFF">SYSTEMS</text>
+    <text x="42" y="482" font-size="148">FOR</text>
+    <text x="42" y="618" font-size="148" fill="#FFFFFF">BRANDS</text>
+  </g>
+
+  <!-- Minimalist camera lens / studio strobe emblem -->
+  <circle cx="536" cy="720" r="108" stroke="#FFFFFF" stroke-width="2.5" fill="#0B0B0B" fill-opacity="0.35"/>
+  <circle cx="536" cy="720" r="68" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <circle cx="536" cy="720" r="24" fill="#FFFFFF"/>
+
+  <g font-family="monospace" font-size="13" fill="#FFFFFF" letter-spacing="2">
+    <text x="46" y="70">LOOK 02 // CAMPAIGN MODE</text>
+    <text x="46" y="790">STYLING · CASTING · SET DESIGN</text>
+    <text x="46" y="820" fill-opacity="0.72">SOKOLOVA STUDIO · 2026</text>
+  </g>
+</svg>

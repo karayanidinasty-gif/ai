@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" fill="none">
+  <defs>
+    <linearGradient id="paper1" x1="0" y1="0" x2="640" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#221E1D"/>
+      <stop offset="55%" stop-color="#151211"/>
+      <stop offset="100%" stop-color="#0D0B0B"/>
+    </linearGradient>
+    <radialGradient id="candleGlow" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#D9B99B" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#6B1D24" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0D0B0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="800" fill="url(#paper1)"/>
+  <rect width="640" height="800" fill="url(#candleGlow)"/>
+  <!-- Architectural sunlit arch -->
+  <path d="M120 740 V310 C120 182 210 102 320 102 C430 102 520 182 520 310 V740" stroke="#EFE9DF" stroke-opacity="0.22" stroke-width="1.5"/>
+  <path d="M168 740 V320 C168 214 236 146 320 146 C404 146 472 214 472 320 V740" stroke="#EFE9DF" stroke-opacity="0.12" stroke-width="1"/>
+  <!-- Fine-art champagne coupe silhouette -->
+  <path d="M236 330 C236 408 272 444 320 444 C368 444 404 408 404 330 Z" stroke="#EFE9DF" stroke-opacity="0.88" stroke-width="1.8" fill="#EFE9DF" fill-opacity="0.04"/>
+  <path d="M244 358 C275 366 365 366 396 358 C388 408 358 434 320 434 C282 434 252 408 244 358 Z" fill="#6B1D24" fill-opacity="0.65"/>
+  <line x1="320" y1="444" x2="320" y2="612" stroke="#EFE9DF" stroke-opacity="0.82" stroke-width="1.8"/>
+  <ellipse cx="320" cy="612" rx="64" ry="12" stroke="#EFE9DF" stroke-opacity="0.82" stroke-width="1.8"/>
+  <!-- Delicate sparkle & film frame metadata -->
+  <path d="M440 248 L444 264 L460 268 L444 272 L440 288 L436 272 L420 268 L436 264 Z" fill="#EFE9DF" fill-opacity="0.85"/>
+  <g font-family="monospace" font-size="12" fill="#EFE9DF" fill-opacity="0.48" letter-spacing="3">
+    <text x="36" y="46">КАДР 01 / 03</text>
+    <text x="480" y="46">35MM FILM</text>
+    <text x="36" y="766">ВИЛЛА «БЕРЕГ» · 19.09.26</text>
+  </g>
+</svg>
