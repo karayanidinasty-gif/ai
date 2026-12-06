@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru" data-mood="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>София и Даниил · 19 сентября 2026</title>
+  <meta name="description" content="Журнальное веб-приглашение на камерную свадьбу Софии и Даниила — 19 сентября 2026, вилла «Берег»." />
+  <link rel="stylesheet" href="assets/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-locked">
+  <!-- Журнальная подпись-бирка рядом с курсором (десктоп) -->
+  <div class="ed-cursor" id="edCursor" aria-hidden="true">
+    <span class="ed-cursor-star" aria-hidden="true">✦</span>
+    <span class="ed-cursor-text" id="edCursorText"></span>
+  </div>
+
+  <!-- 1. ОБЛОЖКА-КОНВЕРТ (РАСКРЫВАЕТСЯ КАК РАЗВОРОТ КНИГИ) -->
+  <div class="book-cover" id="bookCover" role="dialog" aria-modal="true" aria-label="Обложка приглашения">
+    <div class="book-leaf book-leaf-left"></div>
+    <div class="book-leaf book-leaf-right"></div>
+
+    <div class="book-cover-content" id="bookCoverContent">
+      <p class="cover-issue">ВЫПУСК №01 · ЛИЧНОЕ ПРИГЛАШЕНИЕ</p>
+      <div class="cover-monogram">
+        <span>С</span>
+        <span class="cover-amp">&amp;</span>
+        <span>Д</span>
+      </div>
+      <p class="cover-date">19 СЕНТЯБРЯ 2026 · МОСКВА</p>
+      <button type="button" class="seal-btn" id="openInviteBtn" data-cursor="ОТКРЫТЬ">
+        <span class="seal-ring"></span>
+        <span>ОТКРЫТЬ ПРИГЛАШЕНИЕ</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. МИНИМАЛИСТИЧНАЯ ШАПКА + ПЕРЕКЛЮЧАТЕЛЬ НАСТРОЕНИЯ «ДЕНЬ / НОЧЬ» -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="#top" class="top-brand" data-cursor="НАВЕРХ">С &amp; Д · 19.09</a>
+
+      <nav class="top-nav" aria-label="Разделы приглашения">
+        <a href="#story" data-cursor="ИСТОРИЯ">История</a>
+        <a href="#program" data-cursor="ДЕНЬ">Расписание</a>
+        <a href="#dresscode" data-cursor="СТИЛЬ">Дресс-код</a>
+        <a href="#postcard" data-cursor="ОТВЕТ">Открытка</a>
+      </nav>
+
+      <div class="top-actions">
+        <button type="button" class="vinyl-mini-btn" id="soundToggleBtn" data-cursor="ЗВУК" aria-pressed="false">
+          <span class="vinyl-disc" id="miniVinyl"></span>
+          <span id="soundLabel">ВИНИЛ: ВЫКЛ</span>
+        </button>
+
+        <button type="button" class="mood-btn" id="moodToggleBtn" data-cursor="АТМОСФЕРА" aria-label="Переключить атмосферу: Церемония или Афтерпати">
+          <span class="mood-indicator"></span>
+          <span id="moodLabel">ЦЕРЕМОНИЯ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 3. ГЛАВНЫЙ РАЗВОРОТ (VOGUE EDITORIAL HERO + СТОПКА ПЛЁНОЧНЫХ КАДРОВ) -->
+    <section class="hero-spread">
+      <div class="spread-container">
+        <div class="spread-meta-bar">
+          <span>КАМЕРНАЯ СВАДЬБА · 42 ГОСТЯ</span>
+          <span class="countdown-inline" id="countdownInline">ДО ВСТРЕЧИ: 00 ДН · 00 Ч · 00 МИН</span>
+          <span>ВИЛЛА «БЕРЕГ»</span>
+        </div>
+
+        <div class="hero-editorial-grid">
+          <div class="hero-typo-col">
+            <h1 class="editorial-title">
+              <span class="ed-line"><span class="ed-word">София</span></span>
+              <span class="ed-line ed-line-italic"><span class="ed-word"><em class="accent-amp">&amp;</em> Даниил</span></span>
+            </h1>
+
+            <p class="hero-note">
+              Мы решили собрать самых близких людей на один тихий, красивый и очень тёплый сентябрьский день — с ужином при свечах, живым винилом и разговорами до полуночи.
+            </p>
+
+            <div class="hero-facts-strip">
+              <div>
+                <span class="fact-k">КОГДА</span>
+                <span class="fact-v">19 сентября, суббота</span>
+              </div>
+              <div>
+                <span class="fact-k">СБОР ГОСТЕЙ</span>
+                <span class="fact-v">16:00 · Шампанское в саду</span>
+              </div>
+              <div>
+                <span class="fact-k">ГДЕ</span>
+                <span class="fact-v">Загородный дом «Берег»</span>
+              </div>
+            </div>
+
+            <div class="hero-cta-row">
+              <a href="#postcard" class="ink-pill" data-cursor="ОТВЕТИТЬ">ПОДТВЕРДИТЬ УЧАСТИЕ</a>
+              <button type="button" class="ghost-pill" id="shuffleTriggerBtn" data-cursor="ЛИСТАТЬ">
+                ЛИСТАТЬ КАДРЫ (<span id="cardIndexLabel">1</span>/3)
+              </button>
+            </div>
+          </div>
+
+          <!-- Интерактивная стопка плёночных кадров (кликается и листается!) -->
+          <div class="photo-stack-col">
+            <div class="photo-stack" id="photoStack" data-cursor="ЛИСТАТЬ" tabindex="0" role="button" aria-label="Перелистнуть кадр из архива пары">
+              <figure class="film-card" data-card="0">
+                <img src="assets/images/film-01.svg" alt="Бокал шампанского в вечернем свете виллы" />
+                <figcaption>01 · Вечер при свечах</figcaption>
+              </figure>
+              <figure class="film-card" data-card="1">
+                <img src="assets/images/film-02.svg" alt="Архитектура двора и обручальные кольца" />
+                <figcaption>02 · Церемония в саду</figcaption>
+              </figure>
+              <figure class="film-card" data-card="2">
+                <img src="assets/images/film-03.svg" alt="Виниловая пластинка для ночного танцпола" />
+                <figcaption>03 · Винил после 22:00</figcaption>
+              </figure>
+            </div>
+            <p class="stack-caption">Нажмите на кадр, чтобы перелистнуть плёнку</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секретная полоса, которая оживает в режиме «АФТЕРПАТИ» -->
+    <section class="afterparty-banner" id="afterpartyBanner">
+      <div class="spread-container afterparty-inner">
+        <span class="afterparty-tag">СЕКРЕТНЫЙ РЕЖИМ · АФТЕРПАТИ</span>
+        <p class="afterparty-text">
+          После 23:00 гасим верхний свет, переносим виниловый проигрыватель на террасу и разливаем авторские коктейли. Удобная сменная обувь приветствуется.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. ГЛАВА «ИСТОРИЯ И САУНДТРЕК» (АУДИО-ВИЗУАЛЬНАЯ ПОЛОСА КАК У KAROCRAFTS) -->
+    <section class="editorial-section" id="story">
+      <div class="spread-container story-grid">
+        <div class="story-lead-col reveal">
+          <span class="section-index">01 / МАНИФЕСТ ДНЯ</span>
+          <h2 class="section-serif">Без конкурсов, криков «горько» и суеты</h2>
+          <p class="body-copy">
+            Мы хотим, чтобы этот вечер напоминал не официальный банкет, а любимый фильм с красивым светом, длинным общим столом, смехом и музыкой на пластинках.
+          </p>
+        </div>
+
+        <div class="soundtrack-box reveal">
+          <div class="soundtrack-head">
+            <span class="section-index">НАСТРОЕНИЕ ВЕЧЕРА · ПЛАСТИНКИ</span>
+            <span class="eq-bars" id="eqBars" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </span>
+          </div>
+
+          <div class="track-list">
+            <button type="button" class="track-row is-active" data-track="0" data-cursor="ИГРАТЬ">
+              <span class="track-num">A1</span>
+              <span class="track-name">Сбор гостей · Тёплый джаз и саксофон</span>
+              <span class="track-time">16:00</span>
+            </button>
+            <button type="button" class="track-row" data-track="1" data-cursor="ИГРАТЬ">
+              <span class="track-num">A2</span>
+              <span class="track-name">Ужин при свечах · Французский соул</span>
+              <span class="track-time">18:30</span>
+            </button>
+            <button type="button" class="track-row" data-track="2" data-cursor="ИГРАТЬ">
+              <span class="track-num">B1</span>
+              <span class="track-name">Терраса · Ночной винил и диско</span>
+              <span class="track-time">22:00</span>
+            </button>
+          </div>
+          <p class="soundtrack-hint" id="soundtrackHint">Нажмите на дорожку, чтобы включить мягкий эмбиент-аккорд вечера.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ЖУРНАЛЬНОЕ РАСПИСАНИЕ (ПОЛНОШИРИННЫЕ СТРОКИ БЕЗ БАНАЛЬНЫХ КАРТОЧЕК) -->
+    <section class="editorial-section" id="program">
+      <div class="spread-container">
+        <div class="section-head reveal">
+          <span class="section-index">02 / ХРОНОЛОГИЯ ДНЯ</span>
+          <h2 class="section-serif">Тайминг субботы</h2>
+        </div>
+
+        <div class="timeline-list">
+          <article class="timeline-row is-open reveal" data-cursor="ПОДРОБНЕЕ">
+            <button type="button" class="timeline-trigger" aria-expanded="true">
+              <span class="tl-time">16:00</span>
+              <span class="tl-title">Сбор гостей и игристое в саду</span>
+              <span class="tl-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="timeline-detail">
+              <p>Встречаем вас на лужайке у дома, знакомимся, фотографируемся на плёнку и настраиваемся на вечер под лёгкий аперитив.</p>
+            </div>
+          </article>
+
+          <article class="timeline-row reveal" data-cursor="ПОДРОБНЕЕ">
+            <button type="button" class="timeline-trigger" aria-expanded="false">
+              <span class="tl-time">17:00</span>
+              <span class="tl-title">Камерная церемония под аркой</span>
+              <span class="tl-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="timeline-detail">
+              <p>Короткая и искренняя церемония в кругу самых близких. Без длинных речей — только наши слова друг другу и живая виолончель.</p>
+            </div>
+          </article>
+
+          <article class="timeline-row reveal" data-cursor="ПОДРОБНЕЕ">
+            <button type="button" class="timeline-trigger" aria-expanded="false">
+              <span class="tl-time">18:30</span>
+              <span class="tl-title">Общий ужин при свечах</span>
+              <span class="tl-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="timeline-detail">
+              <p>Один длинный стол с льняной скатертью, сезонное меню от шефа, любимое вино и тёплые тосты по желанию.</p>
+            </div>
+          </article>
+
+          <article class="timeline-row reveal" data-cursor="ПОДРОБНЕЕ">
+            <button type="button" class="timeline-trigger" aria-expanded="false">
+              <span class="tl-time">22:00</span>
+              <span class="tl-title">Торт, винил и ночной бар</span>
+              <span class="tl-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="timeline-detail">
+              <p>Переключайте атмосферу вверху на «Афтерпати», чтобы заглянуть в ночную часть! В 00:30 и 01:30 от виллы пойдёт комфортный трансфер до центра Москвы.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ТАКТИЛЬНАЯ ПАЛИТРА ДРЕСС-КОДА -->
+    <section class="editorial-section" id="dresscode">
+      <div class="spread-container dress-grid">
+        <div class="reveal">
+          <span class="section-index">03 / ЭСТЕТИКА И ДРЕСС-КОД</span>
+          <h2 class="section-serif">Благородные оттенки осени</h2>
+          <p class="body-copy">
+            Мы будем благодарны, если вы поддержите спокойную вечернюю палитру. Нажмите на любой оттенок ткани, чтобы посмотреть подсказку по образу.
+          </p>
+        </div>
+
+        <div class="palette-box reveal">
+          <div class="swatches-row" role="tablist" aria-label="Оттенки дресс-кода">
+            <button type="button" class="swatch-btn is-active" data-swatch="obsidian" data-cursor="ОТТЕНОК" style="--sw: #161514;">
+              <span>Обсидиан</span>
+            </button>
+            <button type="button" class="swatch-btn" data-swatch="milk" data-cursor="ОТТЕНОК" style="--sw: #EDE6DA;">
+              <span>Молочный</span>
+            </button>
+            <button type="button" class="swatch-btn" data-swatch="wine" data-cursor="ОТТЕНОК" style="--sw: #6B1D24;">
+              <span>Винный</span>
+            </button>
+            <button type="button" class="swatch-btn" data-swatch="stone" data-cursor="ОТТЕНОК" style="--sw: #9A8F80;">
+              <span>Камень</span>
+            </button>
+            <button type="button" class="swatch-btn" data-swatch="olive" data-cursor="ОТТЕНОК" style="--sw: #43483A;">
+              <span>Олива</span>
+            </button>
+          </div>
+
+          <div class="swatch-preview" id="swatchPreview">
+            <span class="swatch-preview-dot" id="swatchDot"></span>
+            <div>
+              <h3 class="swatch-preview-title" id="swatchTitle">Обсидиан и графит</h3>
+              <p class="swatch-preview-desc" id="swatchDesc">Беспроигрышная база: чёрный костюм свободного кроя, шёлковое платье в пол или минималистичный смокинг.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ИНТЕРАКТИВНАЯ ОТКРЫТКА-АНКЕТА (FILL-IN-THE-BLANKS + АНИМИРОВАННАЯ ПЕЧАТЬ!) -->
+    <section class="editorial-section postcard-section" id="postcard">
+      <div class="spread-container">
+        <div class="postcard-frame reveal" id="postcardFrame">
+          <div class="postcard-top">
+            <span class="section-index">04 / ОТВЕТНАЯ ОТКРЫТКА · ДО 1 СЕНТЯБРЯ</span>
+            <span class="guests-counter" id="guestsCounter">ПОДТВЕРДИЛИ: 34 ИЗ 42</span>
+          </div>
+
+          <form class="postcard-form" id="postcardForm" novalidate>
+            <p class="postcard-prose">
+              Я,
+              <input type="text" id="guestName" class="inline-field" placeholder="ваше имя и фамилия" required autocomplete="name" />,
+              с большим удовольствием
+              <select id="guestAttendance" class="inline-select">
+                <option value="приду один/одна">приду на праздник</option>
+                <option value="буду с парой (+1)">буду вместе с парой</option>
+                <option value="мысленно буду с вами">мысленно обнимаю, но не смогу</option>
+              </select>.
+              За ужином мне ближе всего
+              <select id="guestDrink" class="inline-select">
+                <option value="сухое игристое">сухое игристое</option>
+                <option value="красное вино">красное вино</option>
+                <option value="белое вино">белое вино</option>
+                <option value="безалкогольные напитки">безалкогольные коктейли</option>
+              </select>,
+              а на танцполе меня точно поднимет трек
+              <input type="text" id="guestTrack" class="inline-field inline-field-wide" placeholder="любимая песня (по желанию)" />.
+            </p>
+
+            <div class="postcard-options">
+              <label class="transfer-check">
+                <input type="checkbox" id="guestTransfer" />
+                <span>Мне понадобится обратный трансфер до центра Москвы после полуночи</span>
+              </label>
+            </div>
+
+            <p class="postcard-error" id="postcardError" aria-live="polite"></p>
+
+            <div class="postcard-actions">
+              <button type="submit" class="ink-pill" data-cursor="ПЕЧАТЬ">ПОСТАВИТЬ ПЕЧАТЬ И ОТПРАВИТЬ</button>
+              <span class="postcard-note">Демо-открытка: в реальном приглашении ответ сразу уходит молодожёнам в Telegram.</span>
+            </div>
+          </form>
+
+          <!-- Анимированный штамп после отправки -->
+          <div class="postcard-stamp" id="postcardStamp" aria-hidden="true">
+            <div class="stamp-circle">
+              <span>ПРИНЯТО</span>
+              <strong>19.09.26</strong>
+              <span>С &amp; Д</span>
+            </div>
+          </div>
+
+          <div class="postcard-confirmed" id="postcardConfirmed" hidden>
+            <p class="confirmed-title" id="confirmedTitle"></p>
+            <p class="confirmed-sub" id="confirmedSub"></p>
+            <button type="button" class="ghost-pill" id="resetPostcardBtn">Заполнить ещё для одного гостя</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. ФУТЕР -->
+  <footer class="editorial-footer">
+    <div class="spread-container footer-row">
+      <div>
+        <p class="footer-monogram">София &amp; Даниил · 19.09.26</p>
+        <p class="footer-sub">Загородная вилла «Берег» · По вопросам организатора: +7 (900) 000-00-00</p>
+      </div>
+      <div class="footer-credit">
+        <p>Журнальный демо-концепт веб-приглашения</p>
+        <p>Создано на ИИ · <a href="https://ai-anastasiy.ru" target="_blank" rel="noopener noreferrer">ai-anastasiy.ru ↗</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

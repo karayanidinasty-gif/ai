@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" fill="none">
+  <defs>
+    <linearGradient id="stoneBg" x1="0" y1="0" x2="640" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7E0D5"/>
+      <stop offset="100%" stop-color="#CFC5B7"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="800" fill="url(#stoneBg)"/>
+  <!-- Diagonal gallery shadow -->
+  <polygon points="0,0 410,0 130,800 0,800" fill="#141311" fill-opacity="0.06"/>
+  <!-- Minimalist architectural courtyard & two interlocking rings -->
+  <rect x="74" y="94" width="492" height="612" stroke="#141311" stroke-opacity="0.16" stroke-width="1.2"/>
+  <circle cx="272" cy="396" r="118" stroke="#141311" stroke-width="2"/>
+  <circle cx="368" cy="396" r="118" stroke="#6B1D24" stroke-width="2.4"/>
+  <!-- Editorial floral stem (ultra minimal Kinfolk line art) -->
+  <path d="M320 676 C318 550 326 420 348 210" stroke="#141311" stroke-opacity="0.55" stroke-width="1.4"/>
+  <path d="M326 520 C276 490 250 456 244 426 C276 436 306 468 326 520 Z" stroke="#141311" stroke-opacity="0.55" stroke-width="1.2" fill="#141311" fill-opacity="0.05"/>
+  <path d="M335 390 C384 360 414 328 424 294 C390 306 356 340 335 390 Z" stroke="#6B1D24" stroke-opacity="0.7" stroke-width="1.2" fill="#6B1D24" fill-opacity="0.08"/>
+  <g font-family="monospace" font-size="12" fill="#141311" fill-opacity="0.52" letter-spacing="3">
+    <text x="36" y="46">КАДР 02 / 03</text>
+    <text x="466" y="46">ЦЕРЕМОНИЯ</text>
+    <text x="36" y="766">СОФИЯ И ДАНИИЛ</text>
+  </g>
+</svg>

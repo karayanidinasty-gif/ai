@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D100C"/>
+      <stop offset="52%" stop-color="#191D16"/>
+      <stop offset="100%" stop-color="#0A0B09"/>
+    </linearGradient>
+    <radialGradient id="headlightGlow" cx="76%" cy="62%" r="36%">
+      <stop offset="0%" stop-color="#D2FF00" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#D2FF00" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#D2FF00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="carBody" x1="240" y1="310" x2="1040" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D3127"/>
+      <stop offset="48%" stop-color="#161813"/>
+      <stop offset="100%" stop-color="#0C0D0A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <rect width="1280" height="720" fill="url(#headlightGlow)"/>
+
+  <!-- Wet asphalt horizon & perspective track lines -->
+  <line x1="0" y1="450" x2="1280" y2="450" stroke="#F3F3EE" stroke-opacity="0.1" stroke-width="1"/>
+  <path d="M0 540 L1280 490" stroke="#D2FF00" stroke-opacity="0.18" stroke-width="2"/>
+  <path d="M0 640 L1280 550" stroke="#F3F3EE" stroke-opacity="0.08" stroke-width="1.5"/>
+
+  <!-- High-speed motion blur streaks -->
+  <g stroke-linecap="round">
+    <line x1="40" y1="210" x2="430" y2="210" stroke="#F3F3EE" stroke-opacity="0.08" stroke-width="2"/>
+    <line x1="120" y1="265" x2="540" y2="265" stroke="#D2FF00" stroke-opacity="0.22" stroke-width="3"/>
+    <line x1="60" y1="330" x2="310" y2="330" stroke="#F3F3EE" stroke-opacity="0.12" stroke-width="2"/>
+    <line x1="70" y1="490" x2="350" y2="490" stroke="#D2FF00" stroke-opacity="0.35" stroke-width="2"/>
+    <line x1="160" y1="525" x2="480" y2="525" stroke="#F3F3EE" stroke-opacity="0.14" stroke-width="1.5"/>
+  </g>
+
+  <!-- Rear wing -->
+  <path d="M262 340 L340 330 L348 392 L316 396 Z" fill="#11120E" stroke="#D2FF00" stroke-width="2"/>
+  <rect x="242" y="330" width="112" height="14" rx="4" fill="#181A14" stroke="#D2FF00" stroke-width="2"/>
+
+  <!-- GT Race Car Silhouette -->
+  <path d="M270 468 L296 392 L455 376 C535 316 665 300 788 332 L928 386 L1044 416 C1066 426 1074 452 1068 476 L1042 496 L282 496 Z" fill="url(#carBody)" stroke="#F3F3EE" stroke-opacity="0.26" stroke-width="2"/>
+
+  <!-- Cockpit glass -->
+  <path d="M472 374 C540 326 650 318 756 344 L806 382 L472 382 Z" fill="#0B0C09" stroke="#F3F3EE" stroke-opacity="0.22" stroke-width="1.5"/>
+
+  <!-- Acid-Volt Aero Trim & 07 Side Number -->
+  <path d="M312 430 L995 438" stroke="#D2FF00" stroke-width="4" stroke-linecap="round"/>
+  <path d="M890 488 L1060 484" stroke="#D2FF00" stroke-width="5" stroke-linecap="round"/>
+  <text x="580" y="458" font-family="Oswald, Impact, sans-serif" font-size="68" font-weight="700" fill="#D2FF00" opacity="0.9">07</text>
+
+  <!-- Headlight Laser Beam -->
+  <path d="M1018 424 L1060 432 L1054 446 L1012 436 Z" fill="#D2FF00"/>
+  <path d="M1060 432 L1280 390 L1280 510 L1054 446 Z" fill="#D2FF00" fill-opacity="0.14"/>
+
+  <!-- Wheels with glowing brake discs -->
+  <g>
+    <circle cx="430" cy="492" r="68" fill="#0A0B08" stroke="#2D3026" stroke-width="14"/>
+    <circle cx="430" cy="492" r="36" fill="none" stroke="#D2FF00" stroke-opacity="0.65" stroke-width="3" stroke-dasharray="18 10"/>
+    <circle cx="430" cy="492" r="14" fill="#D2FF00"/>
+
+    <circle cx="910" cy="492" r="68" fill="#0A0B08" stroke="#2D3026" stroke-width="14"/>
+    <circle cx="910" cy="492" r="36" fill="none" stroke="#D2FF00" stroke-opacity="0.65" stroke-width="3" stroke-dasharray="18 10"/>
+    <circle cx="910" cy="492" r="14" fill="#D2FF00"/>
+  </g>
+
+  <!-- Wet reflection under car -->
+  <ellipse cx="670" cy="575" rx="390" ry="20" fill="#D2FF00" fill-opacity="0.09"/>
+
+  <!-- Telemetry HUD -->
+  <g font-family="monospace" font-size="16" fill="#F3F3EE" fill-opacity="0.55" letter-spacing="3">
+    <text x="56" y="72">SECTOR 02 // WET TRACK</text>
+    <text x="1030" y="72" fill="#D2FF00">289 KM/H</text>
+  </g>
+</svg>
