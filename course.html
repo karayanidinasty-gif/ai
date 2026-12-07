@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мини-курс: Сайты с помощью ИИ, за которые хочется платить — Услуги ИИ</title>
+  <meta name="description" content="Практический мини-курс без кода: соберите стильные сайты, свою бесплатную базу заявок и разберитесь с юридической частью, чтобы работать спокойно и без штрафов." />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/fonts.css" />
+  <style>
+    :root {
+      --white: #ffffff;
+      --band: #f7f7f8;
+      --panel: #fafafb;
+      --border: #e7e8ea;
+      --ink: #17191c;
+      --slate: #777b86;
+      --faint: #a3a6af;
+      --peach: #fbe1d1;
+      --peach-ink: #5d2a1a;
+      --blue: #d3e3fc;
+      --shadow-card: 0px 25px 50px -12px rgba(0, 0, 0, 0.10);
+      --shadow-soft: 0px 16px 28px -6px rgba(23, 25, 28, 0.06), 0px 4px 10px -4px rgba(23, 25, 28, 0.03);
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+    button { background: none; border: none; padding: 0; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    .wrap {
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: clamp(16px, 3vw, 40px);
+    }
+
+    /* 1. LIGHT PASTEL HERO — 1-в-1 в цветах ai-anastasiy.ru */
+    .hero-shell {
+      position: relative;
+      background: var(--white);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .blob-lavender {
+      position: absolute;
+      top: -60px;
+      left: 4%;
+      width: 480px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(214, 206, 245, 0.62) 0%, rgba(214, 206, 245, 0) 70%);
+      filter: blur(70px);
+      pointer-events: none;
+    }
+
+    .blob-peach {
+      position: absolute;
+      top: 40px;
+      right: 4%;
+      width: 460px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(251, 225, 209, 0.78) 0%, rgba(251, 225, 209, 0) 70%);
+      filter: blur(75px);
+      pointer-events: none;
+    }
+
+    .blob-yellow {
+      position: absolute;
+      bottom: -40px;
+      left: 30%;
+      width: 520px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(250, 241, 205, 0.62) 0%, rgba(250, 241, 205, 0) 72%);
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    .nav-bar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(23, 25, 28, 0.06);
+    }
+
+    .nav-bar {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--slate);
+    }
+
+    @media (min-width: 880px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-ghost-sm {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: rgba(23, 25, 28, 0.05);
+      font-size: 13px;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .pill-ghost-sm:hover { background: rgba(23, 25, 28, 0.10); }
+
+    .pill-primary {
+      height: 50px;
+      padding: 0 26px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.2s ease, transform 0.25s var(--ease);
+      white-space: nowrap;
+    }
+
+    .pill-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .pill-ghost {
+      height: 50px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: rgba(23, 25, 28, 0.05);
+      color: var(--ink);
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.2s ease, transform 0.25s var(--ease);
+      white-space: nowrap;
+    }
+
+    .pill-ghost:hover { background: rgba(23, 25, 28, 0.10); transform: translateY(-1px); }
+
+    .hero-grid {
+      position: relative;
+      z-index: 3;
+      padding: clamp(44px, 6vw, 80px) 0 clamp(56px, 7vw, 92px);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 52px;
+      }
+    }
+
+    .sticker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--peach);
+      color: var(--peach-ink);
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .hero-h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 5.6vw, 4.7rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--peach-ink);
+    }
+
+    .hero-lead {
+      margin: 20px 0 30px;
+      max-width: 550px;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--slate);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-trust {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 26px;
+      font-size: 13px;
+      color: var(--slate);
+    }
+
+    .hero-trust strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Light Glass/White Showcase Card inside Hero */
+    .showcase-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .showcase-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    .showcase-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: var(--band);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .sc-tab {
+      padding: 8px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--slate);
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sc-tab.is-active {
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(23, 25, 28, 0.06);
+    }
+
+    .showcase-preview {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 4 / 3;
+      background: var(--panel);
+      position: relative;
+    }
+
+    .showcase-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+
+    .showcase-preview:hover img { transform: scale(1.04); }
+
+    .showcase-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .showcase-caption {
+      font-size: 13px;
+      color: var(--slate);
+    }
+
+    .showcase-caption strong {
+      display: block;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .showcase-open {
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+
+    .showcase-open:hover { opacity: 0.85; }
+
+    /* 2. SECTIONS */
+    .sec {
+      padding-block: clamp(64px, 8.5vw, 108px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-band { background: var(--band); }
+    .sec-white { background: var(--white); }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 12px;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    /* Audience Bento (all light pastel/white — NO black cards!) */
+    .audience-grid {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 860px) {
+      .audience-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .aud-card {
+      padding: 28px;
+      border-radius: 24px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .aud-card-peach {
+      background: var(--peach);
+      color: var(--peach-ink);
+      border-color: rgba(93, 42, 26, 0.14);
+      box-shadow: none;
+    }
+
+    .aud-card-peach p { color: rgba(93, 42, 26, 0.84); }
+
+    .aud-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--band);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .aud-card-peach .aud-num {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--peach-ink);
+    }
+
+    .aud-card h3 {
+      margin: 12px 0 8px;
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .aud-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--slate);
+    }
+
+    /* Legal Safety Banner on Proof-Blue #d3e3fc */
+    .legal-banner {
+      margin-top: 20px;
+      padding: 28px 32px;
+      border-radius: 24px;
+      background: var(--blue);
+      border: 1px solid rgba(23, 25, 28, 0.08);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .legal-banner { grid-template-columns: 1.15fr 0.85fr; gap: 36px; }
+    }
+
+    .legal-banner h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .legal-banner p {
+      margin: 0;
+      font-size: 14px;
+      color: rgba(23, 25, 28, 0.8);
+    }
+
+    .legal-points {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    /* 3. PROGRAM */
+    .program-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    @media (min-width: 920px) {
+      .program-wrap {
+        grid-template-columns: 0.72fr 1.28fr;
+        gap: 56px;
+      }
+    }
+
+    .program-sticky { position: static; }
+    @media (min-width: 920px) {
+      .program-sticky { position: sticky; top: 90px; }
+    }
+
+    .program-note {
+      margin: 16px 0 22px;
+      color: var(--slate);
+      font-size: 15px;
+    }
+
+    .track-switcher {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 6px;
+      margin: 0 0 22px;
+      border-radius: 18px;
+      background: var(--band);
+      border: 1px solid var(--border);
+    }
+
+    .track-btn {
+      padding: 12px 14px;
+      border-radius: 13px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      color: var(--slate);
+      transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .track-btn strong {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .track-btn span {
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    .track-btn.is-active {
+      background: var(--white);
+      box-shadow: 0 4px 14px rgba(23, 25, 28, 0.08);
+    }
+
+    .track-panel { display: none; }
+    .track-panel.is-active { display: block; }
+
+    .module-block + .module-block {
+      margin-top: 32px;
+    }
+
+    .module-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .module-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--peach);
+      color: var(--peach-ink);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .module-badge-blue {
+      background: var(--blue);
+      color: var(--ink);
+    }
+
+    .module-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .track-summary-box {
+      margin-top: 24px;
+      padding: 20px 22px;
+      border-radius: 20px;
+      background: var(--band);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 14px;
+      color: var(--slate);
+    }
+
+    .track-summary-box strong {
+      color: var(--ink);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .lesson-list {
+      border-top: 1px solid var(--ink);
+    }
+
+    .lesson-row {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lesson-trigger {
+      width: 100%;
+      padding: 18px 0;
+      display: grid;
+      grid-template-columns: 44px 1fr 28px;
+      align-items: baseline;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .lr-num {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--peach-ink);
+    }
+
+    .lr-title {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .lr-dur {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+
+    .lr-plus {
+      font-size: 22px;
+      color: var(--slate);
+      text-align: right;
+      transition: transform 0.28s var(--ease);
+    }
+
+    .lesson-row.is-open .lr-plus {
+      transform: rotate(45deg);
+      color: var(--ink);
+    }
+
+    .lesson-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s var(--ease);
+    }
+
+    .lesson-row.is-open .lesson-panel { max-height: 360px; }
+
+    .lesson-panel p {
+      margin: 0 0 18px;
+      padding-left: 58px;
+      font-size: 14px;
+      color: var(--slate);
+      max-width: 620px;
+    }
+
+    /* 4. TARIFFS (Light White + Soft Pastel Featured Card — NO black box!) */
+    .tariffs-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      max-width: 940px;
+      margin-inline: auto;
+    }
+
+    @media (min-width: 780px) {
+      .tariffs-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .t-card {
+      padding: 34px 30px;
+      border-radius: 28px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .t-card-pro {
+      background: linear-gradient(160deg, #ffffff 0%, #f6f9ff 58%, #fdf1ea 100%);
+      border: 1.5px solid var(--ink);
+      box-shadow: var(--shadow-card);
+    }
+
+    .t-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .t-name {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .t-price {
+      margin: 14px 0 6px;
+      font-family: var(--font-serif);
+      font-size: 46px;
+      line-height: 1;
+    }
+
+    .t-sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--slate);
+    }
+
+    .t-list {
+      margin: 24px 0 0;
+      padding: 20px 0 0;
+      border-top: 1px solid var(--border);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .t-btn-outline {
+      width: 100%;
+      height: 50px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      font-size: 15px;
+      font-weight: 500;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .t-btn-outline:hover {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    /* Bridge Card to Personal Site (ai-anastasiy.ru) */
+    .main-site-bridge {
+      max-width: 940px;
+      margin: 24px auto 0;
+      padding: 24px 28px;
+      border-radius: 24px;
+      background: var(--peach);
+      color: var(--peach-ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .main-site-bridge strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    .main-site-bridge span {
+      font-size: 14px;
+      opacity: 0.86;
+    }
+
+    .btn-peach-ink {
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: var(--peach-ink);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-peach-ink:hover { opacity: 0.9; }
+
+    /* FOOTER */
+    .course-footer {
+      background: var(--band);
+      padding: 36px 0 48px;
+      font-size: 13px;
+      color: var(--slate);
+    }
+
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+
+    /* CHECKOUT MODAL */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(23, 25, 28, 0.44);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-bg.is-open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 450px;
+      background: var(--white);
+      border-radius: 26px;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--band);
+      font-size: 16px;
+    }
+
+    .modal-h {
+      margin: 4px 0 2px;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+    }
+
+    .modal-p {
+      margin: 0 0 18px;
+      font-size: 15px;
+      color: var(--slate);
+    }
+
+    .m-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .m-form input[type="text"],
+    .m-form input[type="email"] {
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      outline: none;
+    }
+
+    .m-form input:focus { border-color: var(--ink); background: var(--white); }
+
+    .m-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--slate);
+      cursor: pointer;
+    }
+
+    .m-consent input {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .m-consent a { color: var(--ink); text-decoration: underline; }
+
+    .m-status {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .m-status.is-err { display: block; background: var(--peach); color: var(--peach-ink); }
+    .m-status.is-ok { display: block; background: var(--blue); color: var(--ink); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <!-- ШАПКА -->
+  <div class="nav-bar-wrap">
+    <div class="wrap nav-bar">
+      <a href="index.html" class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#17191c" stroke-width="1.4" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+          <path d="M8 15.5L12 8.5L16 15.5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="12" cy="14" r="1" fill="#17191c" />
+        </svg>
+        <span>Услуги ИИ · Курс</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#for-whom">Что разберём</a>
+        <a href="#program">Программа</a>
+        <a href="#tariffs">Тарифы</a>
+        <a href="index.html">Основной сайт ↗</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html" class="pill-ghost-sm">← ai-anastasiy.ru</a>
+        <a href="learn.html" class="pill-ghost-sm">Кабинет</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. СВЕТЛЫЙ ПАСТЕЛЬНЫЙ ПЕРВЫЙ ЭКРАН -->
+  <section class="hero-shell">
+    <div class="blob-lavender" aria-hidden="true"></div>
+    <div class="blob-peach" aria-hidden="true"></div>
+    <div class="blob-yellow" aria-hidden="true"></div>
+
+    <div class="wrap hero-grid">
+      <div>
+        <span class="sticker-pill">2 формата обучения · Готовые шаблоны · Доступ навсегда</span>
+        <h1 class="hero-h1">
+          Сайты с помощью ИИ, <em>за которые хочется платить</em>
+        </h1>
+        <p class="hero-lead">
+          Два продуманных маршрута без кода и без ежемесячной платы за Тильду: <strong>короткий старт за 1 вечер</strong> (свой живой сайт по шаблону) или <strong>широкая система за выходные</strong> — авторские сайты с нуля, своя бесплатная CRM, полная юридическая защита РФ и выход на заказы от 10 000 ₽.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#tariffs" class="pill-primary">Выбрать формат · от 690 ₽ →</a>
+          <a href="learn.html?demo=1" class="pill-ghost">Посмотреть кабинет изнутри</a>
+        </div>
+
+        <div class="hero-trust">
+          <span><strong>С нуля:</strong> какой VPN и как оплатить ИИ</span>
+          <span><strong>Без штрафов:</strong> вся юридическая база для РФ</span>
+          <span><strong>Навсегда:</strong> все будущие обновления бесплатно</span>
+        </div>
+      </div>
+
+      <!-- Светлая интерактивная витрина 3 живых сайтов -->
+      <div class="showcase-card">
+        <div class="showcase-top">
+          <span>Примеры сайтов, которые вы сможете делать</span>
+          <span>Переключайте вкладки</span>
+        </div>
+
+        <div class="showcase-tabs" role="tablist">
+          <button type="button" class="sc-tab is-active" data-sc="expert">Визитка-стол</button>
+          <button type="button" class="sc-tab" data-sc="wedding">Приглашение</button>
+          <button type="button" class="sc-tab" data-sc="korsakov">Бренд-сайт</button>
+        </div>
+
+        <a href="demo/expert/" target="_blank" rel="noopener noreferrer" class="showcase-preview" id="scLinkImg">
+          <img src="demo/expert/assets/images/preview-desk.svg" alt="Живой пример сайта" id="scImg" />
+        </a>
+
+        <div class="showcase-foot">
+          <div class="showcase-caption">
+            <strong id="scTitle">Интерактивный таплинк со стикерами</strong>
+            <span id="scSub">Голографический 3D-бейдж и перетаскиваемые мини-окна</span>
+          </div>
+          <a href="demo/expert/" target="_blank" rel="noopener noreferrer" class="showcase-open" id="scOpenBtn">Потыкать ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ЧТО ДАЁТ КУРС + ЮРИДИЧЕСКАЯ ЧАСТЬ -->
+  <section class="sec sec-band" id="for-whom">
+    <div class="wrap">
+      <span class="eyebrow">Зачем вам этот мини-курс</span>
+      <h2 class="sec-title">Практический навык от старта до безопасного запуска</h2>
+
+      <div class="audience-grid">
+        <article class="aud-card">
+          <div>
+            <span class="aud-num">01</span>
+            <h3>Старт с полного нуля — даже с доступом к ИИ</h3>
+            <p>
+              Не бросаю на первом шаге: прямо в вводном уроке показываю, какой стабильный VPN использовать и как удобно оплачивать подписки на зарубежные нейросети из России.
+            </p>
+          </div>
+        </article>
+
+        <article class="aud-card">
+          <div>
+            <span class="aud-num">02</span>
+            <h3>Свой сайт и CRM без ежемесячной платы</h3>
+            <p>
+              Больше не нужно отдавать по 2 000–5 000 ₽ каждый месяц за Тильду и AmoCRM. Вы один раз соберёте сайт и личную доску заявок — платить останется только за домен (~300 ₽ в год).
+            </p>
+          </div>
+        </article>
+
+        <article class="aud-card aud-card-peach">
+          <div>
+            <span class="aud-num">03</span>
+            <h3>Стильный дизайн, а не «шаблон из нейросети»</h3>
+            <p>
+              Учимся делать живые, запоминающиеся сайты с анимациями, перетаскиваемыми стикерами и сменой атмосферы — для своего проекта или на заказ от 10 000 ₽.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Отдельный понятный блок про юридическую часть -->
+      <div class="legal-banner">
+        <div>
+          <span class="eyebrow" style="color: #17191c; opacity: 0.65; margin-bottom: 6px;">Отдельный важный блок в курсе</span>
+          <h3>Разберём всю юридическую часть, чтобы не попасть на штрафы</h3>
+          <p>
+            9 из 10 новичков делают сайты с ошибками, за которые сейчас прилетают реальные штрафы от Роскомнадзора. В курсе я простым языком (без сложного юридического сленга) показываю, как сделать сайт полностью безопасным для себя и для клиентов.
+          </p>
+        </div>
+        <ul class="legal-points">
+          <li>✓ Какие документы и галочки обязательно должны быть под формой заявки</li>
+          <li>✓ Почему нельзя хранить контакты клиентов в зарубежных базах</li>
+          <li>✓ Как убрать скрытые утечки данных (шрифты, почта, уведомления в Telegram)</li>
+          <li>✓ Как правильно упоминать запрещённые соцсети и не нарушить закон о русском языке</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ПРОГРАММА ДВУХ ФОРМАТОВ (КОРОТКОЕ И ШИРОКОЕ ОБУЧЕНИЕ) -->
+  <section class="sec sec-white" id="program">
+    <div class="wrap program-wrap">
+      <div class="program-sticky">
+        <span class="eyebrow">Программа двух форматов</span>
+        <h2 class="sec-title">Выберите глубину: быстрый старт или полная система</h2>
+        <p class="program-note">
+          Каждый урок длится 10–18 минут: спокойная запись экрана без воды, пошаговый чек-лист, готовые промпты и понятный результат сразу после просмотра. Переключайте вкладки, чтобы сравнить оба обучения.
+        </p>
+
+        <div class="track-switcher" role="tablist" aria-label="Выбор программы обучения">
+          <button type="button" class="track-btn is-active" data-track="wide" role="tab" aria-selected="true">
+            <strong>Широкое обучение · 5 модулей (15 уроков)</strong>
+            <span>≈ 3 часа · с нуля, дизайн, своя CRM, законы РФ и заказы</span>
+          </button>
+          <button type="button" class="track-btn" data-track="short" role="tab" aria-selected="false">
+            <strong>Короткое обучение · 4 урока за 1 вечер</strong>
+            <span>≈ 45 минут · быстрый сайт для себя из шаблона и выкладка</span>
+          </button>
+        </div>
+
+        <a href="learn.html?demo=1" class="pill-primary">Заглянуть в кабинет →</a>
+      </div>
+
+      <div>
+        <!-- ПАНЕЛЬ 1: ШИРОКОЕ ОБУЧЕНИЕ (5 МОДУЛЕЙ · 15 УРОКОВ) -->
+        <div class="track-panel is-active" id="trackWide">
+          <!-- Модуль 1 -->
+          <div class="module-block">
+            <div class="module-head">
+              <span class="module-badge">Модуль 01</span>
+              <h3 class="module-title">Фундамент и сборка сайтов любого формата</h3>
+            </div>
+            <div class="lesson-list">
+              <article class="lesson-row is-open">
+                <button type="button" class="lesson-trigger" aria-expanded="true">
+                  <span class="lr-num">01</span>
+                  <span class="lr-title">Как устроены сайты без кода и доступ к ИИ из РФ <span class="lr-dur">10 мин</span></span>
+                  <span class="lr-plus">+</span>
+                </button>
+                <div class="lesson-panel">
+                  <p>Простое объяснение устройства современного сайта без программирования. Разбираем стабильные варианты VPN для Mac и Windows, бесплатные лимиты для старта и удобные способы оплаты нейросетей из России.</p>
+                </div>
+              </article>
+
+              <article class="lesson-row">
+                <button type="button" class="lesson-trigger" aria-expanded="false">
+                  <span class="lr-num">02</span>
+                  <span class="lr-title">Первая победа: быстрая пересборка шаблона и система копий <span class="lr-dur">12 мин</span></span>
+                  <span class="lr-plus">+</span>
+                </button>
+                <div class="lesson-panel">
+                  <p>Распаковываем стартовый шаблон и за 20 минут переделываем его под вашу нишу — сразу с живым результатом на экране. Осваиваем правило резервных копий перед правками, чтобы никогда не бояться что-то сломать.</p>
+                </div>
+              </article>
+
+              <article class="lesson-row">
+                <button type="button" class="lesson-trigger" aria-expanded="false">
+                  <span class="lr-num">03</span>
+                  <span class="lr-title">Создание сайта с нуля: 4 самых востребованных формата <span class="lr-dur">14 мин</span></span>
+                  <span class="lr-plus">+</span>
+                </button>
+                <div class="lesson-panel">
+                  <p>Учимся собирать проекты с чистого листа, а не только из шаблона: интерактивная визитка-стол, посадочная страница услуги, журнальное веб-приглашение и дерзкий бренд-сайт.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Модуль 2 -->
+          <div class="module-block">
+            <div class="module-head">
+              <span class="module-badge">Модуль 02</span>
+              <h3 class="module-title">Смыслы, «анти-ИИ» дизайн и мастерство правок</h3>
+            </div>
+            <div class="lesson-list">
+              <article class="lesson-row">
+                <button type="button" class="lesson-trigger" aria-expanded="false">
+                  <span class="lr-num">04</span>
+                  <span class="lr-title">Прототип и смыслы до дизайна: тексты, которые приводят заявки <span class="lr-dur">12 мин</span></span>
+                  <span class="lr-plus">+</span>
+                </button>
+                <div class="lesson-panel">
+                  <p>Собираем сильную структуру страницы: первый экран, предложение, доверие и снятие возражений. Учим нейросеть писать живым человеческим языком без штампов и «воды».</p>
+                </div>
+              </article>
+
+              <article class="lesson-row">
+                <button type="button" class="lesson-trigger" aria-expanded="false">
+                  <span class="lr-num">05</span>
+                  <span class="lr-title">Рецепт «дорогого» дизайна и «анти-ИИ» эстетика <span class="lr-dur">14 мин</span></span>
+                  <span class="lr-plus">+</span>
+                </button>
+                <div class="lesson-panel">
+                  <p>5 признаков скучного сайта из нейросети и как их убрать. Работаем с референсами, крупной типографикой, воздухом, палитрами, векторной графикой и сжатием фото для быстрой загрузки.</p>
+                </div>
+              </article>
+
+              <article class="lesson-row">
+                <button type="button" class="lesson-trigger" aria-expanded="false">
+                  <span class="lr-num">06</span>
+                  <span class="lr-title">Вау-интерактив, который повышает чек в 2–3 раза <span class="lr-dur">14 мин</span></span>
+                  <span class="lr-plus">+</span>
+                </button>
+                <div class="lesson-panel">
+                  <p>Добавляем живые детали, за которые хочется платить: плавные анимации, перетаскиваемые стикеры и карточки, объёмные элементы, смену режимов оформления и интерактивные витрины.</p>
+                </div>
+              </article>
+
+              <article class="lesson-row">
+                <button type="button" class="lesson-trigger" aria-expanded="false">
+                  <span class="lr-num">07</span>
+                  <span class="lr-title">Идеальная мобильная версия и искусство точечных правок <span class="lr-dur">15 мин</span></span>
+                  <span class="lr-plus">+</span>
+                </button>
+                <div class="lesson-panel">
+                  <p>Ключевой навык профи: проверяем сайт под реальные смартфоны, вносим точечные правки в один блок без поломки остальных и за 2 минуты чиним любые ошибки через консоль браузера вместе с ИИ.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Модуль 3 -->
+          <div class="module-block">
+            <div class="module-head">
+              <span class="module-badge module-badge-blue">Модуль 03</span>
+              <h3 class="module-title">Заявки, автоматизация и своя бесплатная CRM</h3>
+            </div>
+            <div class="lesson-list">
+              <article class="lesson-row">
+                <button type="button" class="lesson-trigger" aria-expanded="false">
+                  <span class="lr-num">08</span>
+                  <span class="lr-title">Удобные формы захвата, проверка полей и защита от спама <span class="lr-dur">10 мин</span></span>
+                  <span class="lr-plus">+</span>
+                </button>
+                <div class="lesson-panel">
+                  <p>Проектируем форму, которую легко заполнить с телефона: проверка почты и телефона, понятные статусы отправки и скрытая ловушка против рекламных роботов.</p>
+                </div>
+              </article>
+
+              <article class="lesson-row">
+                <button type="button" class="lesson-trigger" aria-expanded="false">
+                  <span class="lr-num">09</span>
+                  <span class="lr-title">Своя бесплатная CRM в российском облаке и заявки в Telegram <span class="lr-dur">18 мин</span></span>
+                  <span class="lr-plus">+</span>
+                </button>
+                <div class="lesson-panel">
+                  <p>Пошагово подключаем российское облако, личную доску заявок (вместо платных подписок) и мгновенные обезличенные уведомления в Telegram. Разбираем безопасное хранение ключей и паролей.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Модуль 4 -->
+          <div class="module-block">
+            <div class="module-head">
+              <span class="module-badge module-badge-blue">Модуль 04</span>
+              <h3 class="module-title">Юридическая защита в РФ и профессиональный запуск</h3>
+            </div>
+            <div class="lesson-list">
+              <article class="lesson-row">
+                <button type="button" class="lesson-trigger" aria-expanded="false">
+                  <span class="lr-num">10</span>
+                  <span class="lr-title">Полная юридическая гигиена сайта в РФ: работаем без штрафов <span class="lr-dur">18 мин</span></span>
+                  <span class="lr-plus">+</span>
+                </button>
+                <div class="lesson-panel">
+                  <p>Простым языком о требованиях 152-ФЗ и 168-ФЗ: страницы Политики, Согласия и Оферты, пустая галочка под формой, локальные шрифты, российская почта, уведомление о файлах куки, правила запрещённых соцсетей и памятка по уведомлению Роскомнадзора.</p>
+                </div>
+              </article>
+
+              <article class="lesson-row">
+                <button type="button" class="lesson-trigger" aria-expanded="false">
+                  <span class="lr-num">11</span>
+                  <span class="lr-title">Бесплатный хостинг, свой домен .ru и защита HTTPS <span class="lr-dur">12 мин</span></span>
+                  <span class="lr-plus">+</span>
+                </button>
+                <div class="lesson-panel">
+                  <p>Публикуем сайт на бесплатном хостинге GitHub Pages, покупаем красивый домен .ru (~300 ₽ в год), привязываем DNS-записи, включаем замочек HTTPS и настраиваем обновление сайта за 1 минуту.</p>
+                </div>
+              </article>
+
+              <article class="lesson-row">
+                <button type="button" class="lesson-trigger" aria-expanded="false">
+                  <span class="lr-num">12</span>
+                  <span class="lr-title">Профессиональный финиш: превью для соцсетей, поиск и Яндекс Метрика <span class="lr-dur">12 мин</span></span>
+                  <span class="lr-plus">+</span>
+                </button>
+                <div class="lesson-panel">
+                  <p>Добавляем значок сайта, красивую карточку предпросмотра при отправке ссылки в Telegram, базовые заголовки для поисковиков, подключаем Яндекс Метрику и тестируем весь путь клиента со смартфона.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Модуль 5 -->
+          <div class="module-block">
+            <div class="module-head">
+              <span class="module-badge">Модуль 05</span>
+              <h3 class="module-title">Монетизация: первые заказы, чек и работа с клиентами</h3>
+            </div>
+            <div class="lesson-list">
+              <article class="lesson-row">
+                <button type="button" class="lesson-trigger" aria-expanded="false">
+                  <span class="lr-num">13</span>
+                  <span class="lr-title">Портфолио за вечер и метод продаж «вау-черновик за 15 минут» <span class="lr-dur">14 мин</span></span>
+                  <span class="lr-plus">+</span>
+                </button>
+                <div class="lesson-panel">
+                  <p>Как за один вечер собрать портфолио из 3 сильных демо-работ даже с нуля. Где находить первых клиентов без холодного спама и как закрывать сделки, показывая готовый живой первый экран их будущего сайта.</p>
+                </div>
+              </article>
+
+              <article class="lesson-row">
+                <button type="button" class="lesson-trigger" aria-expanded="false">
+                  <span class="lr-num">14</span>
+                  <span class="lr-title">Сбор задачи через конструктор ТЗ, цены, правки и самозанятость <span class="lr-dur">12 мин</span></span>
+                  <span class="lr-plus">+</span>
+                </button>
+                <div class="lesson-panel">
+                  <p>Как фиксировать объём работы за 10 минут через конструктор ТЗ, назначать цену (от 10 000 до 50 000+ ₽), работать по предоплате 50/50 с понятным лимитом правок и официально пробивать чеки через «Мой налог».</p>
+                </div>
+              </article>
+
+              <article class="lesson-row">
+                <button type="button" class="lesson-trigger" aria-expanded="false">
+                  <span class="lr-num">15</span>
+                  <span class="lr-title">Грамотная передача проекта клиенту и повторные заказы <span class="lr-dur">10 мин</span></span>
+                  <span class="lr-plus">+</span>
+                </button>
+                <div class="lesson-panel">
+                  <p>Пошаговый чек-лист передачи домена, файлов и CRM на аккаунты заказчика, чтобы не быть бесплатной поддержкой навсегда. Как зарабатывать повторно на сезонных страницах, приглашениях и обновлениях.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="track-summary-box">
+            <div>
+              <strong>Итог широкого обучения (1 490 ₽)</strong>
+              Полный навык под ключ, архив «сайт + ТЗ + CRM», 12+ промптов, юрбаза РФ и закрытый Telegram-канал навсегда.
+            </div>
+            <a href="#tariffs" class="pill-primary" style="height: 44px; padding: 0 20px; font-size: 14px;">Выбрать широкое · 1 490 ₽</a>
+          </div>
+        </div>
+
+        <!-- ПАНЕЛЬ 2: КОРОТКОЕ ОБУЧЕНИЕ (4 УРОКА ЗА 1 ВЕЧЕР) -->
+        <div class="track-panel" id="trackShort">
+          <div class="module-block">
+            <div class="module-head">
+              <span class="module-badge module-badge-blue">Экспресс-маршрут · ≈ 45 минут</span>
+              <h3 class="module-title">Быстрый старт: свой живой сайт с ИИ за 1 вечер</h3>
+            </div>
+            <div class="lesson-list">
+              <article class="lesson-row is-open">
+                <button type="button" class="lesson-trigger" aria-expanded="true">
+                  <span class="lr-num">01</span>
+                  <span class="lr-title">Доступ к ИИ из РФ и рабочее место за 10 минут <span class="lr-dur">10 мин</span></span>
+                  <span class="lr-plus">+</span>
+                </button>
+                <div class="lesson-panel">
+                  <p>Разбираем рабочие варианты VPN (Mac и Windows), бесплатные лимиты нейросетей для старта без лишних затрат и открываем папку готового шаблона на вашем компьютере.</p>
+                </div>
+              </article>
+
+              <article class="lesson-row">
+                <button type="button" class="lesson-trigger" aria-expanded="false">
+                  <span class="lr-num">02</span>
+                  <span class="lr-title">Пересобираем готовый шаблон под ваш проект <span class="lr-dur">12 мин</span></span>
+                  <span class="lr-plus">+</span>
+                </button>
+                <div class="lesson-panel">
+                  <p>По готовым промптам меняем тексты, услуги, цвета, фото и кнопки связи под вашу нишу. Применяем простое правило резервной копии, чтобы ничего не потерять при правках.</p>
+                </div>
+              </article>
+
+              <article class="lesson-row">
+                <button type="button" class="lesson-trigger" aria-expanded="false">
+                  <span class="lr-num">03</span>
+                  <span class="lr-title">Проверка мобильной версии и базовый юридический минимум <span class="lr-dur">10 мин</span></span>
+                  <span class="lr-plus">+</span>
+                </button>
+                <div class="lesson-panel">
+                  <p>Проверяем, как сайт смотрится со смартфона, подключаем готовые страницы Политики и Согласия, заполняем ваши контакты и проходим базовый чек-лист перед запуском.</p>
+                </div>
+              </article>
+
+              <article class="lesson-row">
+                <button type="button" class="lesson-trigger" aria-expanded="false">
+                  <span class="lr-num">04</span>
+                  <span class="lr-title">Бесплатная публикация сайта в интернет с защитой HTTPS <span class="lr-dur">12 мин</span></span>
+                  <span class="lr-plus">+</span>
+                </button>
+                <div class="lesson-panel">
+                  <p>По шагам выкладываем сайт на бесплатный хостинг GitHub Pages и получаем живую ссылку, которую сразу можно поставить в шапку профиля или отправить клиентам.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="track-summary-box">
+            <div>
+              <strong>Итог короткого обучения (690 ₽)</strong>
+              Свой аккуратный сайт в интернете уже сегодня вечером, готовый шаблон, 4 базовых промпта и шпаргалка. В любой момент можно доплатить разницу и перейти на широкое обучение.
+            </div>
+            <a href="#tariffs" class="pill-primary" style="height: 44px; padding: 0 20px; font-size: 14px;">Выбрать короткое · 690 ₽</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ТАРИФЫ (690 ₽ КОРОТКОЕ И 1 490 ₽ ШИРОКОЕ) + ССЫЛКА НА ОСНОВНОЙ САЙТ -->
+  <section class="sec sec-band" id="tariffs">
+    <div class="wrap">
+      <div style="text-align: center; max-width: 620px; margin-inline: auto;">
+        <span class="eyebrow">Разовая оплата · Без подписок</span>
+        <h2 class="sec-title">Два формата обучения — выберите свой</h2>
+      </div>
+
+      <div class="tariffs-grid">
+        <div class="t-card">
+          <div>
+            <span class="t-badge" style="background: var(--band); color: var(--slate);">Короткое обучение · 4 урока (≈ 45 мин)</span>
+            <h3 class="t-name">Быстрый старт за 1 вечер</h3>
+            <div class="t-price">690 ₽</div>
+            <p class="t-sub">Для тех, кому нужно быстро собрать и бесплатно выложить аккуратный сайт для себя по готовому шаблону</p>
+            <ul class="t-list">
+              <li>✓ <strong>4 коротких видеоурока:</strong> VPN и ИИ из РФ, пересборка шаблона, проверка мобильной версии и публикация</li>
+              <li>✓ Готовый стартовый шаблон сайта</li>
+              <li>✓ 4 базовых промпта с копированием в 1 клик + шаблоны юрстраниц</li>
+              <li>✓ Интерактивный чек-лист и PDF-шпаргалка быстрого старта</li>
+              <li>✓ Возможность в любой момент перейти на широкое обучение за доплату разницы</li>
+            </ul>
+          </div>
+          <button type="button" class="t-btn-outline" data-buy-tariff="template" data-buy-title="Короткое обучение: Быстрый старт" data-buy-price="690">
+            Начать короткое обучение · 690 ₽
+          </button>
+        </div>
+
+        <div class="t-card t-card-pro">
+          <div>
+            <span class="t-badge">Широкое обучение · 5 модулей (15 уроков) · Доступ навсегда</span>
+            <h3 class="t-name">Полная система: от нуля до заказов</h3>
+            <div class="t-price">1 490 ₽</div>
+            <p class="t-sub">Разовая оплата · всё из короткого курса + авторский дизайн, своя CRM, полная юрзащита РФ и доход на клиентах</p>
+            <ul class="t-list">
+              <li>✓ <strong>Все 5 модулей и 15 видеоуроков (≈ 3 часа):</strong> сайты с нуля, «анти-ИИ» дизайн, интерактив, отладка ошибок, домен .ru, Яндекс Метрика и продажи</li>
+              <li>✓ <strong>Своя бесплатная CRM в российском облаке</strong> + безопасные заявки в Telegram</li>
+              <li>✓ <strong>Полный юридический блок РФ</strong> (152-ФЗ, 168-ФЗ, локализация, уведомление РКН) + PDF-конспекты</li>
+              <li>✓ <strong>Полный архив «сайт + конструктор ТЗ + CRM»</strong> и библиотека из 12 рабочих промптов</li>
+              <li>✓ <strong>Закрытый Telegram-канал курса</strong> и все будущие обновления бесплатно навсегда</li>
+            </ul>
+          </div>
+          <button type="button" class="pill-primary" style="width: 100%;" data-buy-tariff="full" data-buy-title="Широкое обучение: Полная система" data-buy-price="1490">
+            Начать широкое обучение · 1 490 ₽ →
+          </button>
+        </div>
+      </div>
+
+      <!-- Аккуратный блок со ссылкой на личный сайт услуг -->
+      <div class="main-site-bridge">
+        <div>
+          <strong>Нет времени собирать сайт самостоятельно?</strong>
+          <span>Я сделаю сайт, веб-приглашение или Telegram-бота под ключ за 1–4 дня на моём основном сайте.</span>
+        </div>
+        <a href="index.html" class="btn-peach-ink">Перейти на ai-anastasiy.ru →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФУТЕР -->
+  <footer class="course-footer">
+    <div class="wrap footer-flex">
+      <div>
+        © 2026 Услуги ИИ · Самозанятая Караяниди Анастасия Семеновна (НПД), ИНН 230115428855 ·
+        <a href="mailto:aianastasiy@yandex.ru" style="text-decoration: underline;">aianastasiy@yandex.ru</a>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Основной сайт</a>
+        <a href="privacy.html" target="_blank" rel="noopener noreferrer">Политика ПДн</a>
+        <a href="consent.html" target="_blank" rel="noopener noreferrer">Согласие на обработку ПДн</a>
+        <a href="offer.html" target="_blank" rel="noopener noreferrer">Оферта (НПД)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛКА ОФОРМЛЕНИЯ -->
+  <div class="modal-bg" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeCheckoutBtn" aria-label="Закрыть">✕</button>
+      <span class="eyebrow" style="margin-bottom: 4px;">Оформление доступа</span>
+      <h2 class="modal-h" id="coTitle">Широкое обучение: Полная система</h2>
+      <p class="modal-p" id="coPrice">1 490 ₽</p>
+
+      <form class="m-form" id="checkoutForm" novalidate>
+        <input type="text" id="coHp" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <input type="text" id="coName" placeholder="Ваше имя" required />
+        <input type="email" id="coEmail" placeholder="Электронная почта (для доступа и чека)" required />
+        <input type="text" id="coTg" placeholder="Telegram @username (необязательно)" />
+
+        <label class="m-consent">
+          <input type="checkbox" id="coConsent" required />
+          <span>Даю <a href="consent.html" target="_blank" rel="noopener noreferrer">согласие на обработку персональных данных</a> и принимаю <a href="offer.html" target="_blank" rel="noopener noreferrer">Публичную оферту</a>.</span>
+        </label>
+
+        <div class="m-status" id="coStatus" aria-live="polite"></div>
+
+        <button type="submit" class="pill-primary" id="coSubmit" style="width: 100%;">Перейти к оплате →</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const SHOWCASE = {
+        expert: {
+          img: 'demo/expert/assets/images/preview-desk.svg',
+          url: 'demo/expert/',
+          title: 'Интерактивный таплинк со стикерами',
+          sub: 'Голографический 3D-бейдж, перетаскиваемые стикеры и мини-окна'
+        },
+        wedding: {
+          img: 'demo/wedding/assets/images/film-01.svg',
+          url: 'demo/wedding/',
+          title: 'Журнальное веб-приглашение',
+          sub: 'Раскрывающаяся обложка, стопка кадров, винил и печать на открытке'
+        },
+        korsakov: {
+          img: 'demo/korsakov/assets/images/helmet-01.svg',
+          url: 'demo/korsakov/',
+          title: 'Дерзкий бренд-сайт с анимациями',
+          sub: 'Прелоадер-шторка, горизонтальный скролл, 3D-шлем и смена темы'
+        }
+      };
+
+      const scTabs = document.querySelectorAll('.sc-tab');
+      const scImg = document.getElementById('scImg');
+      const scLinkImg = document.getElementById('scLinkImg');
+      const scOpenBtn = document.getElementById('scOpenBtn');
+      const scTitle = document.getElementById('scTitle');
+      const scSub = document.getElementById('scSub');
+
+      scTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-sc');
+          const item = SHOWCASE[key];
+          if (!item) return;
+          scTabs.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          if (scImg) scImg.src = item.img;
+          if (scLinkImg) scLinkImg.href = item.url;
+          if (scOpenBtn) scOpenBtn.href = item.url;
+          if (scTitle) scTitle.textContent = item.title;
+          if (scSub) scSub.textContent = item.sub;
+        });
+      });
+
+      const trackBtns = document.querySelectorAll('[data-track]');
+      const trackWide = document.getElementById('trackWide');
+      const trackShort = document.getElementById('trackShort');
+
+      trackBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-track');
+          trackBtns.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          if (trackWide) trackWide.classList.toggle('is-active', target === 'wide');
+          if (trackShort) trackShort.classList.toggle('is-active', target === 'short');
+        });
+      });
+
+      document.querySelectorAll('.lesson-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const row = btn.closest('.lesson-row');
+          if (!row) return;
+          const willOpen = !row.classList.contains('is-open');
+          row.classList.toggle('is-open', willOpen);
+          btn.setAttribute('aria-expanded', String(willOpen));
+        });
+      });
+
+      const modal = document.getElementById('checkoutModal');
+      const closeBtn = document.getElementById('closeCheckoutBtn');
+      const coTitle = document.getElementById('coTitle');
+      const coPrice = document.getElementById('coPrice');
+      const form = document.getElementById('checkoutForm');
+      const statusEl = document.getElementById('coStatus');
+      const submitBtn = document.getElementById('coSubmit');
+
+      let activeTariff = { key: 'full', title: 'Широкое обучение: Полная система', price: 1490 };
+
+      document.querySelectorAll('[data-buy-tariff]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeTariff = {
+            key: btn.getAttribute('data-buy-tariff') || 'full',
+            title: btn.getAttribute('data-buy-title') || 'Широкое обучение: Полная система',
+            price: Number(btn.getAttribute('data-buy-price') || 1490)
+          };
+          coTitle.textContent = activeTariff.title;
+          coPrice.textContent = activeTariff.price.toLocaleString('ru-RU') + ' ₽';
+          statusEl.className = 'm-status';
+          modal.classList.add('is-open');
+        });
+      });
+
+      const closeModal = function () { modal.classList.remove('is-open'); };
+      closeBtn?.addEventListener('click', closeModal);
+      modal?.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+      form?.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (document.getElementById('coHp')?.value.trim()) return;
+
+        const name = (document.getElementById('coName')?.value || '').trim();
+        const email = (document.getElementById('coEmail')?.value || '').trim().toLowerCase();
+        const tg = (document.getElementById('coTg')?.value || '').trim();
+        const consent = document.getElementById('coConsent')?.checked;
+
+        statusEl.className = 'm-status';
+        if (!consent) {
+          statusEl.classList.add('is-err');
+          statusEl.textContent = 'Отметьте согласие на обработку данных, чтобы продолжить.';
+          return;
+        }
+        if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          statusEl.classList.add('is-err');
+          statusEl.textContent = 'Укажите имя и корректную электронную почту.';
+          return;
+        }
+
+        const apiUrl = (window.AI_CRM_CONFIG && window.AI_CRM_CONFIG.yandexApiUrl || '').trim();
+        const tgUser = (window.AI_CRM_CONFIG && window.AI_CRM_CONFIG.telegramUsername) || 'ai_anastasiy';
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Создаём заказ...';
+
+        try {
+          if (!apiUrl) throw new Error('Сервер ещё не подключён');
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'create_course_order',
+              website_url: '',
+              order: {
+                name: name,
+                email: email,
+                telegram: tg,
+                tariff: activeTariff.key,
+                tariffTitle: activeTariff.title,
+                price: activeTariff.price,
+                consentAccepted: true,
+                consentDocVersion: 'Политика и Согласие от 06.12.2026',
+                consentTimestamp: new Date().toISOString()
+              }
+            })
+          });
+          const data = await res.json().catch(function () { return {}; });
+          if (!res.ok || !data.ok) throw new Error(data.error || 'Не удалось создать заказ');
+
+          if (data.paymentUrl) {
+            statusEl.classList.add('is-ok');
+            statusEl.textContent = 'Переходим на страницу оплаты...';
+            window.location.href = data.paymentUrl;
+            return;
+          }
+
+          statusEl.classList.add('is-ok');
+          statusEl.innerHTML =
+            'Заказ <strong>#' + String(data.orderId || '').slice(0, 6) + '</strong> принят! Напишите в <a href="https://t.me/' +
+            tgUser + '" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600;">Telegram @' + tgUser +
+            '</a> — пришлю ссылку на оплату и персональный код для входа в <a href="learn.html" style="text-decoration:underline;font-weight:600;">кабинет</a>.';
+          form.reset();
+        } catch (err) {
+          statusEl.classList.add('is-err');
+          statusEl.textContent = (err && err.message) || 'Ошибка отправки. Напишите нам в Telegram.';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Перейти к оплате →';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
